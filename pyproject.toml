@@ -1,0 +1,14 @@
+[project]
+name = "iax0010-discrete-mathematics"
+version = "0.1.0"
+description = "TalTech IAX0010 Discrete Mathematics homework workspace"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sympy>=1.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
