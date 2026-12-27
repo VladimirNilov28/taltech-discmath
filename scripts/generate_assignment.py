@@ -1,0 +1,172 @@
+"""
+Generate ``docs/01-function.md`` from the ``templates/01-function.md`` template.
+
+The template holds the human-written text and ``<!-- GENERATED: name -->``
+placeholders. This script only connects those placeholders with the existing
+mathematical objects in ``src/function.py``, formatted by ``src/latex.py``
+(Obsidian math: ``$...$`` and ``$$...$$``). It performs no calculations.
+
+Usage:  uv run python scripts/generate_assignment.py
+"""
+
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:  # allow running as a plain script
+    sys.path.insert(0, str(ROOT))
+
+from src import function as function_data  # noqa: E402
+from src import latex as tex  # noqa: E402
+
+TEMPLATE = ROOT / "templates" / "01-function.md"
+OUTPUT = ROOT / "docs" / "01-function.md"
+
+PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
+
+
+class AssignmentError(Exception):
+    """Raised when the template or the mathematical data is unusable."""
+
+
+def _get(data: Any, name: str):
+    """Fetch a required value from the data module, failing clearly."""
+    try:
+        return getattr(data, name)
+    except AttributeError:
+        raise AssignmentError(
+            f"Required mathematical value {name!r} is not available"
+        ) from None
+
+
+def build_values(data: Any = function_data) -> dict[str, str]:
+    """Map every placeholder name to its generated Markdown (Obsidian math)."""
+    one = _get(data, "one_domain")
+    zero = _get(data, "zero_domain")
+    volatile = _get(data, "dont_care")
+    universe = _get(data, "universe")
+    disjointness = _get(data, "domain_disjointness")
+    completeness = _get(data, "domain_completeness")
+    complement = _get(data, "zero_domain_complement")
+    rows = _get(data, "generate_truth_table")()
+    variable_count = len(rows[0]["variables"])
+
+    # Teacher's symbols for the SymPy sets, used when printing relations.
+    names = {
+        one: tex.DOMAIN_ONE,
+        zero: tex.DOMAIN_ZERO,
+        volatile: tex.DOMAIN_VOLATILE,
+        universe: tex.DOMAIN_UNIVERSE,
+    }
+
+    def attribute(name: str) -> str:
+        return _get(data, name)
+
+    def hex_set(name: str) -> str:
+        return tex.hex_digit_set(attribute(name))
+
+    return {
+        "student-code": "\n".join(
+            [
+                f"- Student code: `{attribute('student_code')}`",
+                f"- Extracted digits: {tex.inline(attribute('digits'))}",
+                f"- Last five digits (decimal): {tex.inline(attribute('last_five'))}",
+                f"- Hexadecimal value: `{attribute('matriculation_hex')}`",
+            ]
+        ),
+        "one-domain-calculation": "\n\n".join(
+            [
+                f"- First seven-digit hexadecimal number: `{attribute('one_domain_hex')}`",
+                tex.display(
+                    tex.aligned(
+                        [
+                            ("H_7", hex_set("one_domain_symbols")),
+                            (tex.DOMAIN_ONE, tex.finite_set(one)),
+                        ]
+                    )
+                ),
+            ]
+        ),
+        "volatile-domain-calculation": "\n\n".join(
+            [
+                f"- First nine-digit hexadecimal number: `{attribute('dont_care_hex')}`",
+                tex.display(
+                    tex.aligned(
+                        [
+                            ("H_9", hex_set("dont_care_hex_symbols")),
+                            ("H_-", hex_set("dont_care_symbols")),
+                            (tex.DOMAIN_VOLATILE, tex.finite_set(volatile)),
+                        ]
+                    )
+                ),
+            ]
+        ),
+        "zero-domain-calculation": tex.display(
+            tex.definition(
+                tex.DOMAIN_ZERO,
+                tex.definition(tex.expression(complement.rhs), tex.finite_set(zero)),
+            )
+        ),
+        "domain-disjointness": "\n\n".join(
+            tex.display(tex.relation(equation, names)) for equation in disjointness
+        ),
+        "domain-completeness": tex.display(tex.relation(completeness, names)),
+        "zero-domain-complement": tex.display(tex.expression(complement)),
+        "decimal-representations": "\n\n".join(
+            [
+                tex.display(tex.sigma_form(one, volatile, variable_count)),
+                tex.display(tex.pi_form(zero, volatile, variable_count)),
+            ]
+        ),
+        "truth-table": tex.display(tex.truth_table(rows, math_mode=True)),
+    }
+
+
+def fill_template(template: str, values: dict[str, str]) -> str:
+    """Replace all placeholders in ``template``; fail on any mismatch."""
+    found = [match.group(1) for match in PLACEHOLDER.finditer(template)]
+    unknown = sorted(set(found) - set(values))
+    if unknown:
+        raise AssignmentError(f"Unknown placeholders in template: {unknown}")
+    missing = sorted(set(values) - set(found))
+    if missing:
+        raise AssignmentError(f"Placeholders missing from template: {missing}")
+
+    # A function replacement keeps backslashes in LaTeX untouched.
+    result = PLACEHOLDER.sub(lambda match: values[match.group(1)], template)
+
+    if "GENERATED" in result:
+        raise AssignmentError("Unfilled GENERATED markers remain in the output")
+    return result
+
+
+def generate(
+    template_path: Path = TEMPLATE,
+    output_path: Path = OUTPUT,
+    data: Any = function_data,
+) -> Path:
+    """Read the template, fill it and write the completed document."""
+    if template_path.resolve() == output_path.resolve():
+        raise AssignmentError("Output path must differ from the template path")
+    template = template_path.read_text(encoding="utf-8")
+    document = fill_template(template, build_values(data))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(document, encoding="utf-8", newline="\n")
+    return output_path
+
+
+def main() -> int:
+    """Command-line entry point."""
+    try:
+        path = generate()
+    except (AssignmentError, OSError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    print(f"Wrote {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

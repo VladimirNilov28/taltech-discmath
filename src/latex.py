@@ -1,0 +1,346 @@
+"""
+Shared LaTeX formatting for the homework.
+
+This module only *formats* mathematical objects. All calculations live in
+the other modules (e.g. ``src/function.py``); nothing is computed here
+except sorting of indices and string assembly.
+
+Standard expressions, sets and Boolean formulas are printed with SymPy's
+LaTeX printer. The teacher's notation for partially defined Boolean
+functions (V_1, V_0, V_-, Sigma/Pi decimal forms, "—" for volatile values)
+is implemented explicitly.
+"""
+
+from collections.abc import Iterable, Mapping, Sequence
+from typing import Any
+
+from sympy import Integer, latex as sympy_latex
+from sympy.logic.boolalg import BooleanFalse, BooleanTrue
+from sympy.printing.latex import LatexPrinter
+
+VOLATILE = "—"
+
+DOMAIN_ONE = "V_1"
+DOMAIN_ZERO = "V_0"
+DOMAIN_VOLATILE = "V_-"
+DOMAIN_UNIVERSE = "V"
+HEX_DIGITS = "0123456789ABCDEF"
+
+
+def inline(body: str) -> str:
+    """Wrap a LaTeX body into Obsidian-compatible inline math: ``$body$``."""
+    return f"${body}$"
+
+
+def display(body: str) -> str:
+    """Wrap a LaTeX body into display math, ``$$`` on separate lines.
+
+    Obsidian requires multi-line bodies (e.g. ``array``) to be delimited this
+    way.
+    """
+    return f"$$\n{body}\n$$"
+
+
+def expression(expr: Any) -> str:
+    """Format any SymPy object (expression, set, relation, Boolean) as LaTeX.
+
+    Boolean constants (Python ``True``/``False`` and SymPy ``true``/``false``)
+    are always printed as ``1``/``0``.
+    """
+    if _is_boolean_constant(expr):
+        return boolean_constant(expr)
+    return sympy_latex(expr)
+
+
+def _is_boolean_constant(value: Any) -> bool:
+    return isinstance(value, (bool, BooleanTrue, BooleanFalse))
+
+
+def boolean_constant(value: bool | BooleanTrue | BooleanFalse) -> str:
+    """Format a Boolean constant as ``1`` or ``0``.
+
+    Raises:
+        TypeError: If ``value`` is not a Python or SymPy Boolean constant.
+    """
+    if not _is_boolean_constant(value):
+        raise TypeError(f"Not a Boolean constant: {value!r}")
+    return "1" if value else "0"
+
+
+def boolean_expression(expr: Any) -> str:
+    """Format a SymPy Boolean expression; constants become ``1``/``0``."""
+    return expression(expr)
+
+
+def mdnf(expr: Any) -> str:
+    """Format a minimal disjunctive normal form (already computed)."""
+    return boolean_expression(expr)
+
+
+def mknf(expr: Any) -> str:
+    """Format a minimal conjunctive normal form (already computed)."""
+    return boolean_expression(expr)
+
+
+class _NamedSetPrinter(LatexPrinter):
+    """SymPy LaTeX printer that prints known finite sets by their name."""
+
+    def __init__(self, names: Mapping[Any, str]) -> None:
+        super().__init__()
+        self._names = names
+
+    def _print_FiniteSet(self, s: Any) -> str:
+        return self._names.get(s) or super()._print_FiniteSet(s)
+
+
+def named_expression(expr: Any, names: Mapping[Any, str]) -> str:
+    """Format a SymPy set expression, printing known sets by symbol.
+
+    ``names`` maps SymPy finite sets to their LaTeX symbols, e.g.
+    ``{one_domain: "V_1"}``. The structure (``\\cap``, ``\\cup``, ``\\setminus``,
+    ``=``) comes from the SymPy expression itself.
+    """
+    return _NamedSetPrinter(names).doprint(expr)
+
+
+def definition(symbol: str, body: str) -> str:
+    """Format ``symbol = body`` from already formatted LaTeX parts."""
+    return f"{symbol} = {body}"
+
+
+def aligned(rows: Sequence[tuple[str, str]]) -> str:
+    """Format ``(lhs, rhs)`` pairs as an ``aligned`` block, one per line."""
+    body = " \\\\\n".join(f"{lhs} &= {rhs}" for lhs, rhs in rows)
+    return f"\\begin{{aligned}}\n{body}\n\\end{{aligned}}"
+
+
+def relation(equation: Any, names: Mapping[Any, str]) -> str:
+    """Format a SymPy ``Eq`` twice in an ``aligned`` block.
+
+    The first line uses the symbols from ``names``; the second shows the
+    same relation with the actual sets spelled out.
+    """
+    return aligned(
+        [
+            (
+                named_expression(equation.lhs, names),
+                named_expression(equation.rhs, names),
+            ),
+            (expression(equation.lhs), expression(equation.rhs)),
+        ]
+    )
+
+
+def sorted_indices(domain: Iterable[Any]) -> list[int]:
+    """Return the elements of a set/iterable as ascending Python integers.
+
+    Accepts Python ``int`` and SymPy ``Integer`` values.
+
+    Raises:
+        ValueError: If an element is not an integer (``bool``, floats,
+            rationals, strings, ... are rejected, never truncated).
+    """
+    result = []
+    for item in domain:
+        if isinstance(item, bool) or not isinstance(item, (int, Integer)):
+            raise ValueError(f"Index must be an integer, got {item!r}")
+        result.append(int(item))
+    return sorted(result)
+
+
+def finite_set(domain: Iterable[Any]) -> str:
+    """Format a finite set with sorted elements, e.g. ``\\{1, 2, 3\\}``.
+
+    An empty set is formatted as ``\\emptyset``.
+    """
+    items = sorted_indices(domain)
+    if not items:
+        return r"\emptyset"
+    return r"\{" + ", ".join(map(str, items)) + r"\}"
+
+
+def hex_digit_set(digits: Iterable[str]) -> str:
+    """Format a set of hexadecimal digits, ordered by value, e.g. ``\\{0, A\\}``.
+
+    Raises:
+        ValueError: If an element is not a single hexadecimal digit.
+    """
+    items = []
+    for digit in digits:
+        if not (isinstance(digit, str) and len(digit) == 1 and digit in HEX_DIGITS):
+            raise ValueError(f"Not a hexadecimal digit: {digit!r}")
+        items.append(digit)
+    if not items:
+        return r"\emptyset"
+    return r"\{" + ", ".join(sorted(set(items), key=HEX_DIGITS.index)) + r"\}"
+
+
+def domain_symbol(kind: str) -> str:
+    """Return the symbol for ``"one"``, ``"zero"``, ``"volatile"`` or ``"universe"``."""
+    symbols = {
+        "one": DOMAIN_ONE,
+        "zero": DOMAIN_ZERO,
+        "volatile": DOMAIN_VOLATILE,
+        "universe": DOMAIN_UNIVERSE,
+    }
+    try:
+        return symbols[kind]
+    except KeyError:
+        raise ValueError(f"Unknown domain kind: {kind!r}") from None
+
+
+def domain_definition(kind: str, domain: Iterable[Any]) -> str:
+    """Format ``V_k = {…}`` for the given domain kind."""
+    return f"{domain_symbol(kind)} = {finite_set(domain)}"
+
+
+def domains(
+    one: Iterable[Any], zero: Iterable[Any], volatile: Iterable[Any]
+) -> str:
+    """Format the three domain definitions, one per line, as inline math."""
+    return "\n".join(
+        inline(domain_definition(kind, domain))
+        for kind, domain in (("one", one), ("zero", zero), ("volatile", volatile))
+    )
+
+
+def _function_head(variable_count: int, name: str) -> str:
+    if (
+        isinstance(variable_count, bool)
+        or not isinstance(variable_count, int)
+        or variable_count < 1
+    ):
+        raise ValueError(
+            f"variable_count must be a positive integer, got {variable_count!r}"
+        )
+    variables = ",".join(f"x_{{{i}}}" for i in range(1, variable_count + 1))
+    return f"{name}({variables})"
+
+
+def _indices(domain: Iterable[Any]) -> str:
+    return ",".join(map(str, sorted_indices(domain)))
+
+
+def sigma_form(
+    one_domain: Iterable[Any],
+    volatile_domain: Iterable[Any],
+    variable_count: int,
+    name: str = "f",
+) -> str:
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) —``.
+
+    The three components are separated by LaTeX thin spaces.
+    """
+    return (
+        f"{_function_head(variable_count, name)} = "
+        rf"Σ({_indices(one_domain)})\;1\;({_indices(volatile_domain)})\;{VOLATILE}"
+    )
+
+
+def pi_form(
+    zero_domain: Iterable[Any],
+    volatile_domain: Iterable[Any],
+    variable_count: int,
+    name: str = "f",
+) -> str:
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) —``.
+
+    The three components are separated by LaTeX thin spaces.
+    """
+    return (
+        f"{_function_head(variable_count, name)} = "
+        rf"Π({_indices(zero_domain)})\;0\;({_indices(volatile_domain)})\;{VOLATILE}"
+    )
+
+
+def truth_value(value: Any) -> str:
+    """Format a truth-table value.
+
+    Accepts ``0``, ``1`` (Python or SymPy integers), ``"X"`` and ``"—"``;
+    both volatile spellings are normalized to ``"—"``.
+
+    Raises:
+        ValueError: For any other value.
+    """
+    if isinstance(value, str) and value in {"X", VOLATILE}:
+        return VOLATILE
+    if not isinstance(value, bool) and isinstance(value, (int, Integer)):
+        if value in (0, 1):
+            return str(int(value))
+    raise ValueError(
+        f"Invalid truth-table value {value!r}; expected 0, 1, 'X' or '{VOLATILE}'"
+    )
+
+
+_ROW_KEYS = ("index", "variables", "value")
+
+
+def _validate_rows(rows: Sequence[Mapping[str, Any]]) -> int:
+    """Check row structure and return the common number of variables."""
+    count: int | None = None
+    for position, row in enumerate(rows):
+        missing = [key for key in _ROW_KEYS if key not in row]
+        if missing:
+            raise ValueError(f"Row {position} is missing keys: {missing}")
+        bits = row["variables"]
+        if count is None:
+            count = len(bits)
+        elif len(bits) != count:
+            raise ValueError(
+                f"Row {position} has {len(bits)} variables, expected {count}"
+            )
+        if any(bit not in (0, 1) or isinstance(bit, bool) for bit in bits):
+            raise ValueError(f"Row {position} has non-binary variables: {bits!r}")
+        index = row["index"]
+        if isinstance(index, bool) or not isinstance(index, (int, Integer)):
+            raise ValueError(f"Row {position} has invalid index: {index!r}")
+    if not count:
+        raise ValueError("Rows must contain at least one variable")
+    return count
+
+
+def truth_table(
+    rows: Sequence[Mapping[str, Any]],
+    variable_names: Sequence[str] | None = None,
+    function_name: str = "f",
+    math_mode: bool = False,
+) -> str:
+    """Format truth-table rows as a LaTeX ``tabular``.
+
+    With ``math_mode=True`` an ``array`` is produced instead, which can be
+    placed inside display math (MathJax/KaTeX do not support ``tabular``);
+    header cells are then not wrapped in ``$...$``.
+
+    Rows use the layout produced by ``src.function.generate_truth_table``:
+    ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "—"}``.
+    """
+    if not rows:
+        return r"\begin{tabular}{c}" "\n" r"\end{tabular}"
+
+    count = _validate_rows(rows)
+    if variable_names is None:
+        variable_names = [f"x_{i}" for i in range(1, count + 1)]
+    names = list(variable_names)
+    if len(names) != count:
+        raise ValueError(
+            f"Got {len(names)} variable names for {count} variables"
+        )
+
+    environment = "array" if math_mode else "tabular"
+    header_cells = ["N", *names, function_name]
+    if not math_mode:
+        header_cells = ["N", *(f"${cell}$" for cell in header_cells[1:])]
+    header = " & ".join(header_cells)
+    lines = [
+        rf"\begin{{{environment}}}{{" + "|".join("c" * (count + 2)) + "}",
+        r"\hline",
+        header + r" \\",
+        r"\hline",
+    ]
+    for row in rows:
+        cells = [str(row["index"]), *map(str, row["variables"])]
+        cells.append(truth_value(row["value"]))
+        lines.append(" & ".join(cells) + r" \\")
+    lines += [r"\hline", rf"\end{{{environment}}}"]
+    return "\n".join(lines)
+

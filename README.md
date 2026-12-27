@@ -5,7 +5,7 @@ Homework workspace for TalTech IAX0010 Discrete Mathematics: a step-by-step work
 ## Principles
 
 - Python/SymPy is the single source of truth for mathematical expressions (later converted to LaTeX).
-- Markdown (`assignment/`) is the single source of truth for explanations and reasoning.
+- Markdown (`templates/`) is the single source of truth for explanations and reasoning.
 - pytest independently verifies mathematical properties and results.
 - The final DOCX is assembled outside this repository.
 
@@ -15,7 +15,7 @@ Python 3.12+, uv, SymPy, pytest.
 
 ## Structure
 
-    assignment/   one Markdown template per assignment stage (01–06)
+    templates/    one Markdown template per assignment stage (01–06)
     src/          Python/SymPy code
     tests/        pytest verification
     scripts/      helper scripts
