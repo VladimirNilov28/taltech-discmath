@@ -7,11 +7,11 @@ calculations themselves live in ``src/function.py``.
 """
 
 import pytest
-from sympy import FiniteSet, S
+from sympy import FiniteSet, Integer, S, Symbol
 
 from src import function as f
 from src import latex as tex
-from src.function import VALIDATION_EXPRESSIONS
+from src.function import VALIDATION_EXPRESSIONS, VOLATILE_VALUE
 from tests.proof import record
 
 # Worked example printed in the homework (Estonian source, step 1).
@@ -59,7 +59,10 @@ def test_student_code_extraction():
                 [
                     (r"\text{digits}", rf"\mathtt{{{f.digits}}}"),
                     (r"\text{last five}", rf"{f.last_five}_{{10}}"),
-                    (rf"{f.last_five}_{{10}}", rf"\mathtt{{{f.matriculation_hex}}}_{{16}}"),
+                    (
+                        rf"{f.last_five}_{{10}}",
+                        rf"\mathtt{{{f.matriculation_hex}}}_{{16}}",
+                    ),
                 ]
             )
         ),
@@ -178,6 +181,11 @@ def test_truth_table_variables_are_correct():
         assert row["variables"] == expected
 
 
+def test_truth_table_values_are_sympy_objects():
+    for row in f.generate_truth_table():
+        assert isinstance(row["value"], (Integer, Symbol))
+
+
 def test_truth_table_values_match_domains():
     table = f.generate_truth_table()
 
@@ -189,7 +197,7 @@ def test_truth_table_values_match_domains():
         elif index in f.zero_domain:
             assert row["value"] == 0
         else:
-            assert row["value"] == "—"
+            assert row["value"] == VOLATILE_VALUE
     record(
         "truth-table",
         tex.display(

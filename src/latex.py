@@ -14,7 +14,7 @@ is implemented explicitly.
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
-from sympy import Integer
+from sympy import Integer, Symbol
 from sympy import latex as sympy_latex
 from sympy.logic.boolalg import BooleanFalse, BooleanTrue
 from sympy.printing.latex import LatexPrinter
@@ -195,9 +195,7 @@ def domain_definition(kind: str, domain: Iterable[Any]) -> str:
     return f"{domain_symbol(kind)} = {finite_set(domain)}"
 
 
-def domains(
-    one: Iterable[Any], zero: Iterable[Any], volatile: Iterable[Any]
-) -> str:
+def domains(one: Iterable[Any], zero: Iterable[Any], volatile: Iterable[Any]) -> str:
     """Format the three domain definitions, one per line, as inline math."""
     return "\n".join(
         inline(domain_definition(kind, domain))
@@ -265,6 +263,8 @@ def truth_value(value: Any) -> str:
     """
     if isinstance(value, str) and value in {"X", "—", VOLATILE}:
         return VOLATILE
+    if isinstance(value, Symbol) and value.name in {"X", "—", VOLATILE}:
+        return VOLATILE
     if not isinstance(value, bool) and isinstance(value, (int, Integer)):
         if value in (0, 1):
             return str(int(value))
@@ -323,9 +323,7 @@ def truth_table(
         variable_names = [f"x_{i}" for i in range(1, count + 1)]
     names = list(variable_names)
     if len(names) != count:
-        raise ValueError(
-            f"Got {len(names)} variable names for {count} variables"
-        )
+        raise ValueError(f"Got {len(names)} variable names for {count} variables")
 
     environment = "array" if math_mode else "tabular"
     header_cells = ["N", *names, function_name]

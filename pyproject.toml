@@ -4,11 +4,26 @@ version = "0.1.0"
 description = "TalTech IAX0010 Discrete Mathematics homework workspace"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["sympy>=1.14.0"]
+dependencies = [
+    "sympy>=1.14.0",
+]
 
 [dependency-groups]
-dev = ["pytest>=9.2.0"]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# Long LaTeX strings in tests cannot be wrapped; the formatter handles code lines.
+ignore = ["E501"]

@@ -77,7 +77,9 @@ def test_ordinary_markdown_and_template_math_are_preserved(values):
 
 
 def test_backslashes_in_values_survive_substitution(values):
-    result = gen.fill_template(make_template(), {**values, "truth-table": r"\1 \g<0> \n"})
+    result = gen.fill_template(
+        make_template(), {**values, "truth-table": r"\1 \g<0> \n"}
+    )
     assert r"\1 \g<0> \n" in result
 
 
@@ -91,7 +93,9 @@ def project_names():
 
 
 def test_placeholders_match_the_real_template(values):
-    found = {m.group(1) for m in gen.PLACEHOLDER.finditer(REAL_TEMPLATE.read_text("utf-8"))}
+    found = {
+        m.group(1) for m in gen.PLACEHOLDER.finditer(REAL_TEMPLATE.read_text("utf-8"))
+    }
     calculations = {name for name in found if not name.startswith(gen.PROOF_PREFIX)}
     assert calculations == set(values)
 
@@ -168,7 +172,7 @@ def test_missing_mathematical_data_fails_clearly():
 
 
 def test_hex_digit_set_validation():
-    assert tex.hex_digit_set({"C", "0", "A", "A"}) == r"\{0, A, C\}"
+    assert tex.hex_digit_set({"C", "0", "A"}) == r"\{0, A, C\}"
     assert tex.hex_digit_set([]) == r"\emptyset"
     for bad in ("G", "AB", 5, ""):
         with pytest.raises(ValueError, match="hexadecimal"):

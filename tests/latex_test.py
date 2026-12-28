@@ -40,7 +40,10 @@ def test_pi_sorted_and_exact():
 
 def test_empty_domains():
     assert tex.sigma_form(EmptySet, EmptySet, 2) == r"f(x_{1},x_{2}) = Σ()\;1\;()\;—"
-    assert tex.pi_form(S.EmptySet, FiniteSet(1), 3) == r"f(x_{1},x_{2},x_{3}) = Π()\;0\;(1)\;—"
+    assert (
+        tex.pi_form(S.EmptySet, FiniteSet(1), 3)
+        == r"f(x_{1},x_{2},x_{3}) = Π()\;0\;(1)\;—"
+    )
     assert tex.finite_set(EmptySet) == r"\emptyset"
 
 
@@ -166,8 +169,7 @@ def test_boolean_constant_rejects_non_constants(value):
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [(0, "0"), (1, "1"), (Integer(0), "0"), (Integer(1), "1"),
-     ("X", "—"), ("—", "—")],
+    [(0, "0"), (1, "1"), (Integer(0), "0"), (Integer(1), "1"), ("X", "—"), ("—", "—")],
 )
 def test_truth_value_accepts(value, expected):
     assert tex.truth_value(value) == expected
@@ -191,9 +193,7 @@ def test_sorted_indices_accepts_int_and_sympy_integer():
     assert all(type(i) is int for i in tex.sorted_indices(FiniteSet(1, 2)))
 
 
-@pytest.mark.parametrize(
-    "bad", [1.5, 2.0, Rational(1, 2), "3", None, True, x]
-)
+@pytest.mark.parametrize("bad", [1.5, 2.0, Rational(1, 2), "3", None, True, x])
 def test_sorted_indices_rejects_non_integers(bad):
     with pytest.raises(ValueError, match="integer"):
         tex.sorted_indices([1, bad])
@@ -210,8 +210,14 @@ def test_sigma_pi_reject_non_integer_indices():
 
 
 def test_sigma_pi_exact_with_sympy_integers_and_empty_volatile():
-    assert tex.sigma_form(FiniteSet(2, 1), EmptySet, 2) == r"f(x_{1},x_{2}) = Σ(1,2)\;1\;()\;—"
-    assert tex.pi_form(FiniteSet(3, 0), EmptySet, 2) == r"f(x_{1},x_{2}) = Π(0,3)\;0\;()\;—"
+    assert (
+        tex.sigma_form(FiniteSet(2, 1), EmptySet, 2)
+        == r"f(x_{1},x_{2}) = Σ(1,2)\;1\;()\;—"
+    )
+    assert (
+        tex.pi_form(FiniteSet(3, 0), EmptySet, 2)
+        == r"f(x_{1},x_{2}) = Π(0,3)\;0\;()\;—"
+    )
     assert tex.sigma_form([], [], 1) == r"f(x_{1}) = Σ()\;1\;()\;—"
 
 
@@ -285,8 +291,6 @@ def test_generator_source_has_no_assignment_data():
     source = Path(tex.__file__).read_text(encoding="utf-8")
     assert "266257" not in source
     assert "student_code" not in source
-
-
 
 
 def test_truth_table_accepts_sympy_integer_index():

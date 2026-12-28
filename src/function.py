@@ -10,7 +10,16 @@ source) and the lecturer's notation (V^{1}, V^{0}, V^{-}; dash ``—``).
 
 from dataclasses import dataclass
 
-from sympy import Complement, EmptySet, Eq, FiniteSet, Intersection, Union
+from sympy import (
+    Complement,
+    EmptySet,
+    Eq,
+    FiniteSet,
+    Integer,
+    Intersection,
+    Symbol,
+    Union,
+)
 
 # Student data
 student_code = "266257TAF"
@@ -22,7 +31,7 @@ last_five = digits[-5:]
 matriculation_number = int(last_five)
 matriculation_hex = format(matriculation_number, "X")
 
-VOLATILE_VALUE = "—"
+VOLATILE_VALUE = Symbol("—")
 
 
 def multiply_until_hex_length(number: int, length: int) -> int:
@@ -70,7 +79,10 @@ def run_procedure(number: int) -> Procedure:
 
     one = FiniteSet(*(int(symbol, 16) for symbol in one_symbols))
     volatile = FiniteSet(*(int(symbol, 16) for symbol in volatile_symbols))
-    zero = FiniteSet(*range(16)) - one - volatile
+    zero_values = set(range(16)) - {
+        int(symbol, 16) for symbol in one_symbols | volatile_symbols
+    }
+    zero = FiniteSet(*zero_values)
 
     return Procedure(
         start=number,
@@ -165,9 +177,9 @@ def generate_truth_table():
         binary = format(index, "04b")
 
         if index in one_domain:
-            value = 1
+            value = Integer(1)
         elif index in zero_domain:
-            value = 0
+            value = Integer(0)
         else:
             value = VOLATILE_VALUE
 
