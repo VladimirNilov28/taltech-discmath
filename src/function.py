@@ -3,7 +3,7 @@ Partially defined Boolean function of four variables (individual assignment).
 
 Calculations only. Formatting lives in ``src/latex.py``; verification and
 proofs live in ``tests/``. The procedure follows the homework (Estonian
-source) and the lecturer's notation (V_1, V_0, V_{--}; dash ``--``).
+source) and the lecturer's notation (V^{1}, V^{0}, V^{-}; dash ``—``).
 
 ``student_code`` is the student's own value and stays hardcoded for now.
 """
@@ -22,7 +22,7 @@ last_five = digits[-5:]
 matriculation_number = int(last_five)
 matriculation_hex = format(matriculation_number, "X")
 
-VOLATILE_VALUE = "--"
+VOLATILE_VALUE = "—"
 
 
 def multiply_until_hex_length(number: int, length: int) -> int:
@@ -157,7 +157,7 @@ def generate_truth_table():
 
     Returns:
         A list of rows containing the decimal index, four input variables,
-        and the corresponding function value (``1``, ``0`` or ``--``).
+        and the corresponding function value (``1``, ``0`` or ``—``).
     """
     table = []
 

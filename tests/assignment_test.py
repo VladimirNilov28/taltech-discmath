@@ -15,15 +15,15 @@ REAL_TEMPLATE = gen.TEMPLATE
 
 
 def marker(name: str) -> str:
-    return f"<!-- GENERATED: {name} -->"
+    return f"<!— GENERATED: {name} —>"
 
 
 def make_template(extra: str = "") -> str:
     """A template using every known placeholder plus ordinary Markdown/math."""
     body = "\n\n".join(marker(name) for name in gen.build_values())
     return (
-        "# Title\n\nPlain text with $V_1$ inline math.\n\n"
-        "$$\nV_0 = V \\setminus (V_1 \\cup V_-)\n$$\n\n" + body + extra + "\n"
+        "# Title\n\nPlain text with $V^{1}$ inline math.\n\n"
+        "$$\nV^{0} = V \\setminus (V^{1} \\cup V^{-})\n$$\n\n" + body + extra + "\n"
     )
 
 
@@ -45,7 +45,7 @@ def test_generate_writes_output_and_keeps_template(tmp_path):
     before = template.read_bytes()
     output = tmp_path / "out" / "doc.md"
 
-    assert gen.generate(template, output) == output
+    assert gen.generate(template, output, proofs={}) == output
     assert template.read_bytes() == before
     assert "GENERATED" not in output.read_text(encoding="utf-8")
 
@@ -72,8 +72,8 @@ def test_unknown_placeholder_is_detected(values):
 
 def test_ordinary_markdown_and_template_math_are_preserved(values):
     result = gen.fill_template(make_template(), values)
-    assert result.startswith("# Title\n\nPlain text with $V_1$ inline math.\n\n")
-    assert "$$\nV_0 = V \\setminus (V_1 \\cup V_-)\n$$" in result
+    assert result.startswith("# Title\n\nPlain text with $V^{1}$ inline math.\n\n")
+    assert "$$\nV^{0} = V \\setminus (V^{1} \\cup V^{-})\n$$" in result
 
 
 def test_backslashes_in_values_survive_substitution(values):
@@ -104,7 +104,7 @@ def test_decimal_representations_come_from_project_data(values):
         ]
     )
     assert values["decimal-representations"] == expected
-    assert "--" in expected and "Σ" in expected and "Π" in expected
+    assert "—" in expected and "Σ" in expected and "Π" in expected
 
 
 def test_truth_table_is_a_math_array(values):
@@ -128,7 +128,7 @@ def test_domain_calculations_come_from_project_data(values):
 
     zero = values["zero-domain-calculation"]
     assert zero == tex.display(
-        "V_0 = "
+        "V^{0} = "
         + tex.expression(data.zero_domain_complement.rhs)
         + " = "
         + tex.finite_set(data.zero_domain)

@@ -6,9 +6,9 @@ The objective of this assignment is to construct my individual partially defined
 
 The function is divided into three domains:
 
-- **One-domain** ($V_1$): input indices for which the function has value $1$.
-- **Zero-domain** ($V_0$): input indices for which the function has value $0$.
-- **Volatile-domain** ($V_{--}$): input indices for which the function is not initially defined and may be assigned either $0$ or $1$. In decimal forms and truth tables it is marked with a double dash (--).
+- **One-domain** ($V^{1}$): input indices for which the function has value $1$.
+- **Zero-domain** ($V^{0}$): input indices for which the function has value $0$.
+- **Volatile-domain** ($V^{-}$): input indices for which the function is not initially defined and may be assigned either $0$ or $1$. In decimal forms and truth tables it is marked with an em dash (—).
 
 The complete domain of a Boolean function with four variables contains sixteen possible input combinations:
 
@@ -41,14 +41,14 @@ This hexadecimal value is the starting point of the multiplication procedure.
 
 ## 1.3 Constructing the One-domain
 
-I multiply the starting value by $7$ until the first seven-digit hexadecimal number is obtained. Let $H_7$ denote the set of unique hexadecimal digits of this number. Converting each digit of $H_7$ to its decimal value gives the One-domain $V_1$:
+I multiply the starting value by $7$ until the first seven-digit hexadecimal number is obtained. Let $H_7$ denote the set of unique hexadecimal digits of this number. Converting each digit of $H_7$ to its decimal value gives the One-domain $V^{1}$:
 
 - First seven-digit hexadecimal number: `15AC607`
 
 $$
 \begin{aligned}
 H_7 &= \{0, 1, 5, 6, 7, A, C\} \\
-V_1 &= \{0, 1, 5, 6, 7, 10, 12\}
+V^{1} &= \{0, 1, 5, 6, 7, 10, 12\}
 \end{aligned}
 $$
 
@@ -71,18 +71,18 @@ $$
 I continue multiplying by $7$ from the first seven-digit number until the first nine-digit hexadecimal number is obtained. Let $H_9$ denote the set of unique hexadecimal digits of that number. The volatile-domain is built from the digits of $H_9$ that were not already in $H_7$:
 
 $$
-H_{--} = H_9 \setminus H_7
+H^{-} = H_9 \setminus H_7
 $$
 
-Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-domain. Converting the remaining digits to decimal values gives $V_{--}$:
+Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-domain. Converting the remaining digits to decimal values gives $V^{-}$:
 
 - First nine-digit hexadecimal number: `1D09F5361`
 
 $$
 \begin{aligned}
 H_9 &= \{0, 1, 3, 5, 6, 9, D, F\} \\
-H_- &= \{3, 9, D, F\} \\
-V_{--} &= \{3, 9, 13, 15\}
+H^{-} &= \{3, 9, D, F\} \\
+V^{-} &= \{3, 9, 13, 15\}
 \end{aligned}
 $$
 
@@ -91,18 +91,18 @@ $$
 The Zero-domain consists of all indices of the complete domain $V$ that belong neither to the One-domain nor to the volatile-domain:
 
 $$
-V_0 = V \setminus (V_1 \cup V_{--})
+V^{0} = V \setminus (V^{1} \cup V^{-})
 $$
 
 Substituting the calculated domains gives:
 
 $$
-V_0 = \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\} \setminus \left(\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{3, 9, 13, 15\right\}\right) = \{2, 4, 8, 11, 14\}
+V^{0} = \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\} \setminus \left(\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{3, 9, 13, 15\right\}\right) = \{2, 4, 8, 11, 14\}
 $$
 
 ## 1.6 Verification
 
-I verified the calculations with automated `pytest` tests written in Python. Each test checks one mathematical property with SymPy and writes its proof as LaTeX. The formulas below are therefore the ones the tests have just checked. The document is built by `build_docs.py`, which runs the whole test suite first and does not write the document if any test fails.
+I verified the calculations with automated `pytest` tests written in Python. Each test checks one mathematical property with SymPy and writes its proof as LaTeX. The formulas below are therefore the ones the tests have just checked. The document is built[^python] by `build_docs.py`, which runs the whole test suite first and does not write the document if any test fails.
 
 The following properties are verified.
 
@@ -112,7 +112,7 @@ The following properties are verified.
 
 $$
 \begin{aligned}
-|V_1| + |V_0| + |V_{--}| &= 7 + 5 + 4 = 16 \\
+|V^{1}| + |V^{0}| + |V^{-}| &= 7 + 5 + 4 = 16 \\
 |V| &= 16
 \end{aligned}
 $$
@@ -121,21 +121,21 @@ $$
 
 $$
 \begin{aligned}
-V_1 \cap V_0 &= \emptyset \\
+V^{1} \cap V^{0} &= \emptyset \\
 \left\{0, 1, 5, 6, 7, 10, 12\right\} \cap \left\{2, 4, 8, 11, 14\right\} &= \emptyset
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-V_1 \cap V_{--} &= \emptyset \\
+V^{1} \cap V^{-} &= \emptyset \\
 \left\{0, 1, 5, 6, 7, 10, 12\right\} \cap \left\{3, 9, 13, 15\right\} &= \emptyset
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-V_0 \cap V_{--} &= \emptyset \\
+V^{0} \cap V^{-} &= \emptyset \\
 \left\{2, 4, 8, 11, 14\right\} \cap \left\{3, 9, 13, 15\right\} &= \emptyset
 \end{aligned}
 $$
@@ -144,7 +144,7 @@ $$
 
 $$
 \begin{aligned}
-V_1 \cup V_0 \cup V_{--} &= V \\
+V^{1} \cup V^{0} \cup V^{-} &= V \\
 \left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{2, 4, 8, 11, 14\right\} \cup \left\{3, 9, 13, 15\right\} &= \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\}
 \end{aligned}
 $$
@@ -153,7 +153,7 @@ $$
 
 $$
 \begin{aligned}
-V_0 &= V \setminus \left(V_1 \cup V_{--}\right) \\
+V^{0} &= V \setminus \left(V^{1} \cup V^{-}\right) \\
 \left\{2, 4, 8, 11, 14\right\} &= \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\} \setminus \left(\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{3, 9, 13, 15\right\}\right)
 \end{aligned}
 $$
@@ -165,9 +165,9 @@ $$
 \text{start} &= \mathtt{211FE} \\
 \text{seven-digit} &= \mathtt{2C61B52} \\
 \text{nine-digit} &= \mathtt{3B76E9ADE} \\
-V_1 &= \{1, 2, 5, 6, 11, 12\} \\
-V_{--} &= \{3, 7, 9, 10, 13, 14\} \\
-V_0 &= \{0, 4, 8, 15\}
+V^{1} &= \{1, 2, 5, 6, 11, 12\} \\
+V^{-} &= \{3, 7, 9, 10, 13, 14\} \\
+V^{0} &= \{0, 4, 8, 15\}
 \end{aligned}
 $$
 
@@ -179,27 +179,27 @@ $$
 N &= 0, 1, \ldots, 15 \text{ (binary order)} \\
 f^{-1}(1) &= \{0, 1, 5, 6, 7, 10, 12\} \\
 f^{-1}(0) &= \{2, 4, 8, 11, 14\} \\
-f^{-1}(\text{--}) &= \{3, 9, 13, 15\}
+f^{-1}(\text{—}) &= \{3, 9, 13, 15\}
 \end{aligned}
 $$
 
 ## 1.7 Decimal Representations of the Function
 
-A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with a double dash (--):
+A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with an em dash (—):
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\;1\;(3,9,13,15)\;--
+f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\;1\;(3,9,13,15)\;—
 $$
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\;0\;(3,9,13,15)\;--
+f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\;0\;(3,9,13,15)\;—
 $$
 
 Both expressions describe the same partially defined function: the same defined values and the same undefined inputs.
 
 ## 1.8 Truth Table
 
-The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V_1$, $0$ on $V_0$, and -- on $V_{--}$.
+The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V^{1}$, $0$ on $V^{0}$, and — on $V^{-}$.
 
 $$
 \begin{array}{c|c|c|c|c|c}
@@ -209,19 +209,19 @@ N & x_1 & x_2 & x_3 & x_4 & f \\
 0 & 0 & 0 & 0 & 0 & 1 \\
 1 & 0 & 0 & 0 & 1 & 1 \\
 2 & 0 & 0 & 1 & 0 & 0 \\
-3 & 0 & 0 & 1 & 1 & -- \\
+3 & 0 & 0 & 1 & 1 & — \\
 4 & 0 & 1 & 0 & 0 & 0 \\
 5 & 0 & 1 & 0 & 1 & 1 \\
 6 & 0 & 1 & 1 & 0 & 1 \\
 7 & 0 & 1 & 1 & 1 & 1 \\
 8 & 1 & 0 & 0 & 0 & 0 \\
-9 & 1 & 0 & 0 & 1 & -- \\
+9 & 1 & 0 & 0 & 1 & — \\
 10 & 1 & 0 & 1 & 0 & 1 \\
 11 & 1 & 0 & 1 & 1 & 0 \\
 12 & 1 & 1 & 0 & 0 & 1 \\
-13 & 1 & 1 & 0 & 1 & -- \\
+13 & 1 & 1 & 0 & 1 & — \\
 14 & 1 & 1 & 1 & 0 & 0 \\
-15 & 1 & 1 & 1 & 1 & -- \\
+15 & 1 & 1 & 1 & 1 & — \\
 \hline
 \end{array}
 $$
@@ -230,8 +230,10 @@ The table is generated from the calculated domains, not typed by hand. The tests
 
 ## 1.9 Conclusion
 
-I constructed my individual partially defined Boolean function from my student code by the prescribed procedure. It consists of the One-domain $V_1$, the Zero-domain $V_0$ and the volatile-domain $V_{--}$. These domains are pairwise disjoint and cover the complete domain $V$, so each input index receives exactly one of the values $1$, $0$ or --.
+I constructed my individual partially defined Boolean function from my student code by the prescribed procedure. It consists of the One-domain $V^{1}$, the Zero-domain $V^{0}$ and the volatile-domain $V^{-}$. These domains are pairwise disjoint and cover the complete domain $V$, so each input index receives exactly one of the values $1$, $0$ or —.
 
 The function is described by its decimal representations with $\Sigma$ and $\Pi$ and by a truth table of sixteen rows. The tests confirmed the procedure on my code and on the worked example, the disjointness and completeness of the domains, the definition of the Zero-domain and the consistency of the truth table.
 
 These results are the starting point for the minimization and analysis of the function in the next part.
+
+[^python]: The calculations, checks and formulas in this document were produced with Python (SymPy for the sets, pytest for the checks) so that every formula is rendered from the same verified data and not typed by hand.

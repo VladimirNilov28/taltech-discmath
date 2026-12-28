@@ -7,7 +7,7 @@ except sorting of indices and string assembly.
 
 Standard expressions, sets and Boolean formulas are printed with SymPy's
 LaTeX printer. The teacher's notation for partially defined Boolean
-functions (V_1, V_0, V_{--}, Sigma/Pi decimal forms, "--" for volatile values)
+functions (V^{1}, V^{0}, V^{-}, Sigma/Pi decimal forms, "—" for volatile values)
 is implemented explicitly.
 """
 
@@ -19,11 +19,11 @@ from sympy import latex as sympy_latex
 from sympy.logic.boolalg import BooleanFalse, BooleanTrue
 from sympy.printing.latex import LatexPrinter
 
-VOLATILE = "--"
+VOLATILE = "—"
 
-DOMAIN_ONE = "V_1"
-DOMAIN_ZERO = "V_0"
-DOMAIN_VOLATILE = "V_{--}"
+DOMAIN_ONE = "V^{1}"
+DOMAIN_ZERO = "V^{0}"
+DOMAIN_VOLATILE = "V^{-}"
 DOMAIN_UNIVERSE = "V"
 HEX_DIGITS = "0123456789ABCDEF"
 
@@ -98,7 +98,7 @@ def named_expression(expr: Any, names: Mapping[Any, str]) -> str:
     """Format a SymPy set expression, printing known sets by symbol.
 
     ``names`` maps SymPy finite sets to their LaTeX symbols, e.g.
-    ``{one_domain: "V_1"}``. The structure (``\\cap``, ``\\cup``, ``\\setminus``,
+    ``{one_domain: "V^{1}"}``. The structure (``\\cap``, ``\\cup``, ``\\setminus``,
     ``=``) comes from the SymPy expression itself.
     """
     return _NamedSetPrinter(names).doprint(expr)
@@ -228,7 +228,7 @@ def sigma_form(
     variable_count: int,
     name: str = "f",
 ) -> str:
-    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) --``.
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) —``.
 
     The three components are separated by LaTeX thin spaces.
     """
@@ -244,7 +244,7 @@ def pi_form(
     variable_count: int,
     name: str = "f",
 ) -> str:
-    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) --``.
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) —``.
 
     The three components are separated by LaTeX thin spaces.
     """
@@ -257,8 +257,8 @@ def pi_form(
 def truth_value(value: Any) -> str:
     """Format a truth-table value.
 
-    Accepts ``0``, ``1`` (Python or SymPy integers), ``"X"``, ``"--"`` and
-    ``"--"``; all volatile spellings are normalized to ``"--"``.
+    Accepts ``0``, ``1`` (Python or SymPy integers), ``"X"``, ``"—"`` and
+    ``"—"``; all volatile spellings are normalized to ``"—"``.
 
     Raises:
         ValueError: For any other value.
@@ -313,7 +313,7 @@ def truth_table(
     header cells are then not wrapped in ``$...$``.
 
     Rows use the layout produced by ``src.function.generate_truth_table``:
-    ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "--"}``.
+    ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "—"}``.
     """
     if not rows:
         return r"\begin{tabular}{c}" "\n" r"\end{tabular}"

@@ -1,12 +1,12 @@
 """
 Build ``docs/01-function.md`` from ``templates/01-function.md``.
 
-The template holds the human-written text and ``<!-- GENERATED: name -->``
+The template holds the human-written text and ``<!— GENERATED: name —>``
 placeholders. Two kinds of placeholders are filled here:
 
-* ``name`` -- calculation displays built from ``src/function.py`` and
+* ``name`` — calculation displays built from ``src/function.py`` and
   formatted by ``src/latex.py``;
-* ``proof-<name>`` -- proof fragments written by the tests into
+* ``proof-<name>`` — proof fragments written by the tests into
   ``build/proofs/`` (see ``tests/proof.py``).
 
 The build first runs the test suite and stops if any test fails, so the
@@ -33,7 +33,7 @@ from tests.proof import PROOF_DIR  # noqa: E402
 TEMPLATE = ROOT / "templates" / "01-function.md"
 OUTPUT = ROOT / "docs" / "01-function.md"
 
-PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
+PLACEHOLDER = re.compile(r"<!—\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*—>")
 PROOF_PREFIX = "proof-"
 
 
@@ -95,7 +95,7 @@ def build_values(data: Any = function_data) -> dict[str, str]:
                     tex.aligned(
                         [
                             ("H_9", hex_set("dont_care_hex_symbols")),
-                            ("H_-", hex_set("dont_care_symbols")),
+                            ("H^{-}", hex_set("dont_care_symbols")),
                             (tex.DOMAIN_VOLATILE, tex.finite_set(volatile)),
                         ]
                     )

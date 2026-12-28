@@ -189,7 +189,7 @@ def test_truth_table_values_match_domains():
         elif index in f.zero_domain:
             assert row["value"] == 0
         else:
-            assert row["value"] == "--"
+            assert row["value"] == "—"
     record(
         "truth-table",
         tex.display(
@@ -199,7 +199,7 @@ def test_truth_table_values_match_domains():
                     (r"N", "0, 1, \\ldots, 15 \\text{ (binary order)}"),
                     (r"f^{-1}(1)", tex.finite_set(f.one_domain)),
                     (r"f^{-1}(0)", tex.finite_set(f.zero_domain)),
-                    (r"f^{-1}(\text{--})", tex.finite_set(f.dont_care)),
+                    (r"f^{-1}(\text{—})", tex.finite_set(f.dont_care)),
                 ]
             )
         ),
