@@ -22,11 +22,11 @@ The resulting domains must form a complete and mutually disjoint partition of th
 
 I start from my matriculation number. I remove all non-numeric characters, keep the last five digits, and convert the result to hexadecimal:
 
-<!— GENERATED: student-code —>
+<!-- GENERATED: student-code -->
 
 The check of this extraction is recorded below.
 
-<!— GENERATED: proof-code-extraction —>
+<!-- GENERATED: proof-code-extraction -->
 
 This hexadecimal value is the starting point of the multiplication procedure.
 
@@ -34,11 +34,11 @@ This hexadecimal value is the starting point of the multiplication procedure.
 
 I multiply the starting value by $7$ until the first seven-digit hexadecimal number is obtained. Let $H_7$ denote the set of unique hexadecimal digits of this number. Converting each digit of $H_7$ to its decimal value gives the One-domain $V^{1}$:
 
-<!— GENERATED: one-domain-calculation —>
+<!-- GENERATED: one-domain-calculation -->
 
 The multiplication chain continues until the first nine-digit number, which is needed in Section 1.4:
 
-<!— GENERATED: proof-hex-chain —>
+<!-- GENERATED: proof-hex-chain -->
 
 ## 1.4 Constructing the Volatile-domain
 
@@ -50,7 +50,7 @@ $$
 
 Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-domain. Converting the remaining digits to decimal values gives $V^{-}$:
 
-<!— GENERATED: volatile-domain-calculation —>
+<!-- GENERATED: volatile-domain-calculation -->
 
 ## 1.5 Constructing the Zero-domain
 
@@ -62,7 +62,7 @@ $$
 
 Substituting the calculated domains gives:
 
-<!— GENERATED: zero-domain-calculation —>
+<!-- GENERATED: zero-domain-calculation -->
 
 ## 1.6 Verification
 
@@ -74,37 +74,37 @@ The following properties are verified.
 
 **2. Cardinality.** The three domains contain $16$ indices in total.
 
-<!— GENERATED: proof-cardinality —>
+<!-- GENERATED: proof-cardinality -->
 
 **3. Pairwise disjointness.** The three domains share no elements:
 
-<!— GENERATED: proof-one-zero-disjoint —>
+<!-- GENERATED: proof-one-zero-disjoint -->
 
-<!— GENERATED: proof-one-dont-care-disjoint —>
+<!-- GENERATED: proof-one-dont-care-disjoint -->
 
-<!— GENERATED: proof-dont-care-zero-disjoint —>
+<!-- GENERATED: proof-dont-care-zero-disjoint -->
 
 **4. Completeness.** The union of the three domains is the complete domain:
 
-<!— GENERATED: proof-domains-cover-universe —>
+<!-- GENERATED: proof-domains-cover-universe -->
 
 **5. Correctness of the Zero-domain.** The Zero-domain equals the complement of the union of the One-domain and the volatile-domain in $V$:
 
-<!— GENERATED: proof-zero-domain-complement —>
+<!-- GENERATED: proof-zero-domain-complement -->
 
 **6. Worked example from the homework.** The homework gives a worked example that starts from $135678$ and lists every intermediate value. The same procedure reproduces all of them:
 
-<!— GENERATED: proof-worked-example —>
+<!-- GENERATED: proof-worked-example -->
 
 **7. Truth table.** The table contains all sixteen argument vectors in binary order, and its values agree with the domains:
 
-<!— GENERATED: proof-truth-table —>
+<!-- GENERATED: proof-truth-table -->
 
 ## 1.7 Decimal Representations of the Function
 
 A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with an em dash (—):
 
-<!— GENERATED: decimal-representations —>
+<!-- GENERATED: decimal-representations -->
 
 Both expressions describe the same partially defined function: the same defined values and the same undefined inputs.
 
@@ -112,7 +112,7 @@ Both expressions describe the same partially defined function: the same defined 
 
 The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V^{1}$, $0$ on $V^{0}$, and — on $V^{-}$.
 
-<!— GENERATED: truth-table —>
+<!-- GENERATED: truth-table -->
 
 The table is generated from the calculated domains, not typed by hand. The tests in Section 1.6 check its row count, its order and its values.
 

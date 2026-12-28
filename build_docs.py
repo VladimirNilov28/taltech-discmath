@@ -1,7 +1,7 @@
 """
 Build ``docs/01-function.md`` from ``templates/01-function.md``.
 
-The template holds the human-written text and ``<!— GENERATED: name —>``
+The template holds the human-written text and ``<!-- GENERATED: name -->``
 placeholders. Two kinds of placeholders are filled here:
 
 * ``name`` — calculation displays built from ``src/function.py`` and
@@ -33,7 +33,7 @@ from tests.proof import PROOF_DIR  # noqa: E402
 TEMPLATE = ROOT / "templates" / "01-function.md"
 OUTPUT = ROOT / "docs" / "01-function.md"
 
-PLACEHOLDER = re.compile(r"<!—\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*—>")
+PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
 PROOF_PREFIX = "proof-"
 
 

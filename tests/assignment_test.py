@@ -15,7 +15,7 @@ REAL_TEMPLATE = gen.TEMPLATE
 
 
 def marker(name: str) -> str:
-    return f"<!— GENERATED: {name} —>"
+    return f"<!-- GENERATED: {name} -->"
 
 
 def make_template(extra: str = "") -> str:
