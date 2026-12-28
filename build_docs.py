@@ -1,30 +1,40 @@
 """
-Generate ``docs/01-function.md`` from the ``templates/01-function.md`` template.
+Build ``docs/01-function.md`` from ``templates/01-function.md``.
 
 The template holds the human-written text and ``<!-- GENERATED: name -->``
-placeholders. This script only connects those placeholders with the existing
-mathematical objects in ``src/function.py``, formatted by ``src/latex.py``
-(Obsidian math: ``$...$`` and ``$$...$$``). It performs no calculations.
+placeholders. Two kinds of placeholders are filled here:
 
-Usage:  uv run python scripts/generate_assignment.py
+* ``name`` -- calculation displays built from ``src/function.py`` and
+  formatted by ``src/latex.py``;
+* ``proof-<name>`` -- proof fragments written by the tests into
+  ``build/proofs/`` (see ``tests/proof.py``).
+
+The build first runs the test suite and stops if any test fails, so the
+document is only written from verified mathematics.
+
+Usage:  uv run python build_docs.py
 """
 
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:  # allow running as a plain script
     sys.path.insert(0, str(ROOT))
 
 from src import function as function_data  # noqa: E402
 from src import latex as tex  # noqa: E402
+from tests.proof import PROOF_DIR  # noqa: E402
 
 TEMPLATE = ROOT / "templates" / "01-function.md"
 OUTPUT = ROOT / "docs" / "01-function.md"
 
 PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
+PROOF_PREFIX = "proof-"
 
 
 class AssignmentError(Exception):
@@ -42,24 +52,13 @@ def _get(data: Any, name: str):
 
 
 def build_values(data: Any = function_data) -> dict[str, str]:
-    """Map every placeholder name to its generated Markdown (Obsidian math)."""
+    """Map every calculation placeholder to its generated Markdown (Obsidian math)."""
     one = _get(data, "one_domain")
     zero = _get(data, "zero_domain")
     volatile = _get(data, "dont_care")
-    universe = _get(data, "universe")
-    disjointness = _get(data, "domain_disjointness")
-    completeness = _get(data, "domain_completeness")
     complement = _get(data, "zero_domain_complement")
     rows = _get(data, "generate_truth_table")()
     variable_count = len(rows[0]["variables"])
-
-    # Teacher's symbols for the SymPy sets, used when printing relations.
-    names = {
-        one: tex.DOMAIN_ONE,
-        zero: tex.DOMAIN_ZERO,
-        volatile: tex.DOMAIN_VOLATILE,
-        universe: tex.DOMAIN_UNIVERSE,
-    }
 
     def attribute(name: str) -> str:
         return _get(data, name)
@@ -109,11 +108,6 @@ def build_values(data: Any = function_data) -> dict[str, str]:
                 tex.definition(tex.expression(complement.rhs), tex.finite_set(zero)),
             )
         ),
-        "domain-disjointness": "\n\n".join(
-            tex.display(tex.relation(equation, names)) for equation in disjointness
-        ),
-        "domain-completeness": tex.display(tex.relation(completeness, names)),
-        "zero-domain-complement": tex.display(tex.expression(complement)),
         "decimal-representations": "\n\n".join(
             [
                 tex.display(tex.sigma_form(one, volatile, variable_count)),
@@ -121,6 +115,16 @@ def build_values(data: Any = function_data) -> dict[str, str]:
             ]
         ),
         "truth-table": tex.display(tex.truth_table(rows, math_mode=True)),
+    }
+
+
+def load_proofs(proof_dir: Path = PROOF_DIR) -> dict[str, str]:
+    """Read the proof fragments written by the tests, keyed by placeholder name."""
+    if not proof_dir.is_dir():
+        return {}
+    return {
+        path.stem: path.read_text(encoding="utf-8").rstrip("\n")
+        for path in sorted(proof_dir.glob(f"{PROOF_PREFIX}*.md"))
     }
 
 
@@ -146,19 +150,43 @@ def generate(
     template_path: Path = TEMPLATE,
     output_path: Path = OUTPUT,
     data: Any = function_data,
+    proofs: dict[str, str] | None = None,
 ) -> Path:
     """Read the template, fill it and write the completed document."""
     if template_path.resolve() == output_path.resolve():
         raise AssignmentError("Output path must differ from the template path")
+    if proofs is None:
+        proofs = load_proofs()
     template = template_path.read_text(encoding="utf-8")
-    document = fill_template(template, build_values(data))
+
+    needed = {m.group(1) for m in PLACEHOLDER.finditer(template)}
+    missing_proofs = sorted(
+        name for name in needed if name.startswith(PROOF_PREFIX) and name not in proofs
+    )
+    if missing_proofs:
+        raise AssignmentError(
+            f"No proof fragment for {missing_proofs}; run `uv run python build_docs.py`"
+        )
+
+    values = {**build_values(data), **proofs}
+    document = fill_template(template, values)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(document, encoding="utf-8", newline="\n")
     return output_path
 
 
+def run_tests() -> bool:
+    """Run the full test suite from a clean proof directory."""
+    shutil.rmtree(PROOF_DIR, ignore_errors=True)
+    result = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT)
+    return result.returncode == 0
+
+
 def main() -> int:
-    """Command-line entry point."""
+    """Command-line entry point: verify first, then render the document."""
+    if not run_tests():
+        print("Error: tests failed; the document was not built.", file=sys.stderr)
+        return 1
     try:
         path = generate()
     except (AssignmentError, OSError) as error:

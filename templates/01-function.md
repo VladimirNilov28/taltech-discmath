@@ -2,13 +2,13 @@
 
 ## 1.1 Objective
 
-The objective of this assignment is to construct an individual partially defined Boolean function of four variables using the procedure specified in the homework instructions.
+The objective of this assignment is to construct my individual partially defined Boolean function of four variables. I follow the procedure in the homework instructions and the notation of the lecture material.
 
 The function is divided into three domains:
 
 - **One-domain** ($V_1$): input indices for which the function has value $1$.
 - **Zero-domain** ($V_0$): input indices for which the function has value $0$.
-- **Volatile-domain** ($V_-$): input indices for which the function is not initially defined and may be assigned either $0$ or $1$.
+- **Volatile-domain** ($V_{--}$): input indices for which the function is not initially defined and may be assigned either $0$ or $1$. In decimal forms and truth tables it is marked with a double dash (--).
 
 The complete domain of a Boolean function with four variables contains sixteen possible input combinations:
 
@@ -20,116 +20,106 @@ The resulting domains must form a complete and mutually disjoint partition of th
 
 ## 1.2 Extracting the Student Code
 
-The calculation begins with the student's matriculation number. All non-numeric characters are removed, the last five digits are selected, and the resulting decimal number is converted into hexadecimal representation:
+I start from my matriculation number. I remove all non-numeric characters, keep the last five digits, and convert the result to hexadecimal:
 
 <!-- GENERATED: student-code -->
 
-This hexadecimal value is the starting point for the multiplication procedure described in the assignment.
+The check of this extraction is recorded below.
+
+<!-- GENERATED: proof-code-extraction -->
+
+This hexadecimal value is the starting point of the multiplication procedure.
 
 ## 1.3 Constructing the One-domain
 
-The initial hexadecimal number is repeatedly multiplied by $7$ until the first seven-digit hexadecimal number is obtained.
-
-Let $H_7$ denote the set of unique hexadecimal digits appearing in this number. Converting each digit of $H_7$ to its decimal value gives the One-domain $V_1$:
+I multiply the starting value by $7$ until the first seven-digit hexadecimal number is obtained. Let $H_7$ denote the set of unique hexadecimal digits of this number. Converting each digit of $H_7$ to its decimal value gives the One-domain $V_1$:
 
 <!-- GENERATED: one-domain-calculation -->
 
-The One-domain is represented as a SymPy `FiniteSet`.
+The multiplication chain continues until the first nine-digit number, which is needed in Section 1.4:
+
+<!-- GENERATED: proof-hex-chain -->
 
 ## 1.4 Constructing the Volatile-domain
 
-Starting from the first seven-digit hexadecimal number, multiplication by $7$ continues until the first nine-digit hexadecimal number is obtained.
-
-Let $H_9$ denote the set of unique hexadecimal digits appearing in this number. The volatile-domain is constructed from the digits of $H_9$ that were not already included in $H_7$:
+I continue multiplying by $7$ from the first seven-digit number until the first nine-digit hexadecimal number is obtained. Let $H_9$ denote the set of unique hexadecimal digits of that number. The volatile-domain is built from the digits of $H_9$ that were not already in $H_7$:
 
 $$
-H_- = H_9 \setminus H_7
+H_{--} = H_9 \setminus H_7
 $$
 
-Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-domain. Converting the remaining digits to decimal values gives the volatile-domain $V_-$:
+Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-domain. Converting the remaining digits to decimal values gives $V_{--}$:
 
 <!-- GENERATED: volatile-domain-calculation -->
 
 ## 1.5 Constructing the Zero-domain
 
-The Zero-domain consists of all indices of the complete domain $V$ that have been assigned neither to the One-domain nor to the volatile-domain.
-
-It is therefore calculated as the complement of their union within $V$:
+The Zero-domain consists of all indices of the complete domain $V$ that belong neither to the One-domain nor to the volatile-domain:
 
 $$
-V_0 = V \setminus (V_1 \cup V_-)
+V_0 = V \setminus (V_1 \cup V_{--})
 $$
 
 Substituting the calculated domains gives:
 
 <!-- GENERATED: zero-domain-calculation -->
 
-This construction ensures that every possible input index is assigned to exactly one of the three domains.
+## 1.6 Verification
 
-## 1.6 Verification of the Domains
+I verified the calculations with automated `pytest` tests written in Python. Each test checks one mathematical property with SymPy and writes its proof as LaTeX. The formulas below are therefore the ones the tests have just checked. The document is built by `build_docs.py`, which runs the whole test suite first and does not write the document if any test fails.
 
-To verify the calculated domains, I implemented automated tests in Python using `pytest`. They check the mathematical properties of the SymPy sets directly through set operations and equality comparisons, rather than relying on manual inspection.
+The following properties are verified.
 
-The following properties are verified:
+**1. Student code and hexadecimal chain.** The code is reduced to its last five digits. Each multiplication step is a power of $7$ times the start value, and the first seven-digit and nine-digit numbers are the first multiples with that many digits.
 
-**1. Pairwise disjointness**
+**2. Cardinality.** The three domains contain $16$ indices in total.
 
-The three domains must not contain common elements:
+<!-- GENERATED: proof-cardinality -->
 
-<!-- GENERATED: domain-disjointness -->
+**3. Pairwise disjointness.** The three domains share no elements:
 
-**2. Completeness of the domain partition**
+<!-- GENERATED: proof-one-zero-disjoint -->
 
-The union of all three domains must contain every possible index:
+<!-- GENERATED: proof-one-dont-care-disjoint -->
 
-<!-- GENERATED: domain-completeness -->
+<!-- GENERATED: proof-dont-care-zero-disjoint -->
 
-**3. Correctness of the Zero-domain**
+**4. Completeness.** The union of the three domains is the complete domain:
 
-The Zero-domain must equal the complement of the union of the One-domain and the volatile-domain within the complete domain:
+<!-- GENERATED: proof-domains-cover-universe -->
 
-<!-- GENERATED: zero-domain-complement -->
+**5. Correctness of the Zero-domain.** The Zero-domain equals the complement of the union of the One-domain and the volatile-domain in $V$:
 
-**4. Truth table consistency**
+<!-- GENERATED: proof-zero-domain-complement -->
 
-The generated truth table must contain all sixteen argument vectors in incremental binary order, with values corresponding to their domain membership.
+**6. Worked example from the homework.** The homework gives a worked example that starts from $135678$ and lists every intermediate value. The same procedure reproduces all of them:
 
-The tests are executed with:
+<!-- GENERATED: proof-worked-example -->
 
-```bash
-uv run pytest -v
-```
+**7. Truth table.** The table contains all sixteen argument vectors in binary order, and its values agree with the domains:
 
-Successful execution confirms that the calculated domains and the truth table satisfy all four properties. Since the tests are automated, the verification can be repeated after any change to the implementation.
+<!-- GENERATED: proof-truth-table -->
 
 ## 1.7 Decimal Representations of the Function
 
-A partially defined Boolean function can be represented using its One-domain or Zero-domain.
-
-The representation based on the One-domain uses the summation notation $\Sigma$. The representation based on the Zero-domain uses the product notation $\Pi$.
-
-Both representations also include the volatile-domain, marked with an em dash (—).
+A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with a double dash (--):
 
 <!-- GENERATED: decimal-representations -->
 
-These two expressions represent the same partially defined Boolean function. They describe the same assignment of defined values and the same set of initially undefined input combinations.
+Both expressions describe the same partially defined function: the same defined values and the same undefined inputs.
 
 ## 1.8 Truth Table
 
-The truth table provides an explicit representation of the function for all sixteen possible input combinations.
-
-The argument vectors are arranged in incremental binary order, beginning with $0000$ and ending with $1111$. Each vector corresponds to its decimal index, which determines its membership in one of the three domains. Volatile values are marked with an em dash (—).
+The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V_1$, $0$ on $V_0$, and -- on $V_{--}$.
 
 <!-- GENERATED: truth-table -->
 
-The table is generated from the calculated domains by `generate_truth_table()` instead of being typed manually, so it reflects the actual mathematical data. Its row count, ordering and values are checked by the tests described in Section 1.6.
+The table is generated from the calculated domains, not typed by hand. The tests in Section 1.6 check its row count, its order and its values.
 
 ## 1.9 Conclusion
 
-The individual partially defined Boolean function was constructed from the student code according to the prescribed procedure.
+I constructed my individual partially defined Boolean function from my student code by the prescribed procedure. It consists of the One-domain $V_1$, the Zero-domain $V_0$ and the volatile-domain $V_{--}$. These domains are pairwise disjoint and cover the complete domain $V$, so each input index receives exactly one of the values $1$, $0$ or --.
 
-It consists of the One-domain $V_1$, the Zero-domain $V_0$ and the volatile-domain $V_-$ determined in Sections 1.3–1.5. These domains are pairwise disjoint and together cover the complete domain $V$, so every input index is assigned exactly one of the values $1$, $0$ or an em dash (—).
+The function is described by its decimal representations with $\Sigma$ and $\Pi$ and by a truth table of sixteen rows. The tests confirmed the procedure on my code and on the worked example, the disjointness and completeness of the domains, the definition of the Zero-domain and the consistency of the truth table.
 
-The function is described by its decimal representations using $\Sigma$ and $\Pi$ and by a truth table of sixteen rows in incremental binary order. The verification in Section 1.6 confirmed disjointness, completeness, the definition of the Zero-domain and the consistency of the truth table.
-
-These results are the starting point for the subsequent minimization and analysis of the function.
+These results are the starting point for the minimization and analysis of the function in the next part.

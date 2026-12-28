@@ -1,18 +1,14 @@
-
 """
-Generation of a partially defined Boolean function of four variables.
+Partially defined Boolean function of four variables (individual assignment).
 
-The function is constructed according to the individual assignment procedure:
-1. Extract the last five digits of the student code.
-2. Convert the decimal number to hexadecimal and repeatedly multiply it by 7.
-3. Use the unique hexadecimal digits of the first seven-digit number
-   to determine the one-domain.
-4. Continue multiplication until the first nine-digit hexadecimal number
-   is reached. New unique digits determine the don't-care region.
-5. Assign all remaining values from 0 to 15 to the zero-domain.
+Calculations only. Formatting lives in ``src/latex.py``; verification and
+proofs live in ``tests/``. The procedure follows the homework (Estonian
+source) and the lecturer's notation (V_1, V_0, V_{--}; dash ``--``).
 
-SymPy FiniteSet objects are used to represent the mathematical domains.
+``student_code`` is the student's own value and stays hardcoded for now.
 """
+
+from dataclasses import dataclass
 
 from sympy import Complement, EmptySet, Eq, FiniteSet, Intersection, Union
 
@@ -25,6 +21,8 @@ digits = "".join(char for char in student_code if char.isdigit())
 last_five = digits[-5:]
 matriculation_number = int(last_five)
 matriculation_hex = format(matriculation_number, "X")
+
+VOLATILE_VALUE = "--"
 
 
 def multiply_until_hex_length(number: int, length: int) -> int:
@@ -46,31 +44,65 @@ def multiply_until_hex_length(number: int, length: int) -> int:
     return number
 
 
-# Generate the one-domain.
-# Find the first number with a seven-digit hexadecimal representation.
-one_domain_source = multiply_until_hex_length(matriculation_number, 7)
+@dataclass(frozen=True)
+class Procedure:
+    """All intermediate results of the homework procedure for one start value."""
+
+    start: int
+    seven_source: int
+    nine_source: int
+    one_symbols: frozenset
+    nine_symbols: frozenset
+    volatile_symbols: frozenset
+    one: FiniteSet
+    volatile: FiniteSet
+    zero: FiniteSet
+
+
+def run_procedure(number: int) -> Procedure:
+    """Run the 1-, volatile- and 0-domain construction for a start value."""
+    seven_source = multiply_until_hex_length(number, 7)
+    nine_source = multiply_until_hex_length(seven_source, 9)
+
+    one_symbols = frozenset(format(seven_source, "X"))
+    nine_symbols = frozenset(format(nine_source, "X"))
+    volatile_symbols = nine_symbols - one_symbols
+
+    one = FiniteSet(*(int(symbol, 16) for symbol in one_symbols))
+    volatile = FiniteSet(*(int(symbol, 16) for symbol in volatile_symbols))
+    zero = FiniteSet(*range(16)) - one - volatile
+
+    return Procedure(
+        start=number,
+        seven_source=seven_source,
+        nine_source=nine_source,
+        one_symbols=one_symbols,
+        nine_symbols=nine_symbols,
+        volatile_symbols=volatile_symbols,
+        one=one,
+        volatile=volatile,
+        zero=zero,
+    )
+
+
+_procedure = run_procedure(matriculation_number)
+
+# Generate the one-domain (first seven-digit hexadecimal number).
+one_domain_source = _procedure.seven_source
 one_domain_hex = format(one_domain_source, "X")
-
-# Extract unique hexadecimal digits and convert them to decimal values.
 one_domain_symbols = set(one_domain_hex)
-one_domain = FiniteSet(*(int(symbol, 16) for symbol in one_domain_symbols))
+one_domain = _procedure.one
 
-
-# Generate the don't-care region.
-dont_care_source = multiply_until_hex_length(one_domain_source, 9)
+# Generate the volatile-domain (first nine-digit hexadecimal number).
+dont_care_source = _procedure.nine_source
 dont_care_hex = format(dont_care_source, "X")
-
-# Extract unique hexadecimal digits and convert them to decimal values.
 dont_care_hex_symbols = set(dont_care_hex)
 dont_care_symbols = dont_care_hex_symbols - one_domain_symbols
-dont_care = FiniteSet(
-    *(int(symbol, 16) for symbol in dont_care_symbols)
-)
-
+dont_care = _procedure.volatile
 
 # Generate the zero-domain.
 universe = FiniteSet(*range(16))
-zero_domain = universe - one_domain - dont_care
+zero_domain = _procedure.zero
 
 
 # Mathematical relations used to verify the domains. They are kept unevaluated
@@ -118,13 +150,14 @@ VALIDATION_EXPRESSIONS = {
     "zero_domain_complement": zero_domain_complement,
 }
 
+
 def generate_truth_table():
     """
     Generate the truth table for the partially defined Boolean function.
 
     Returns:
         A list of rows containing the decimal index, four input variables,
-        and the corresponding function value.
+        and the corresponding function value (``1``, ``0`` or ``--``).
     """
     table = []
 
@@ -136,7 +169,7 @@ def generate_truth_table():
         elif index in zero_domain:
             value = 0
         else:
-            value = "—"
+            value = VOLATILE_VALUE
 
         row = {
             "index": index,

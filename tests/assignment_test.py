@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts import generate_assignment as gen
+import build_docs as gen
 from src import function as data
 from src import latex as tex
 
@@ -92,7 +92,8 @@ def project_names():
 
 def test_placeholders_match_the_real_template(values):
     found = {m.group(1) for m in gen.PLACEHOLDER.finditer(REAL_TEMPLATE.read_text("utf-8"))}
-    assert found == set(values)
+    calculations = {name for name in found if not name.startswith(gen.PROOF_PREFIX)}
+    assert calculations == set(values)
 
 
 def test_decimal_representations_come_from_project_data(values):
@@ -103,7 +104,7 @@ def test_decimal_representations_come_from_project_data(values):
         ]
     )
     assert values["decimal-representations"] == expected
-    assert "—" in expected and "Σ" in expected and "Π" in expected
+    assert "--" in expected and "Σ" in expected and "Π" in expected
 
 
 def test_truth_table_is_a_math_array(values):
@@ -134,33 +135,10 @@ def test_domain_calculations_come_from_project_data(values):
     )
 
 
-def test_domain_disjointness_is_built_from_sympy_relations(values):
-    names = project_names()
-    expected = "\n\n".join(
-        tex.display(tex.relation(eq, names)) for eq in data.domain_disjointness
-    )
-    assert values["domain-disjointness"] == expected
-    for symbols in (r"V_1 \cap V_0", r"V_1 \cap V_-", r"V_0 \cap V_-"):
-        assert symbols + r" &= \emptyset" in expected
-    assert expected.count("$$") == 6
-
-
-def test_domain_completeness_is_built_from_sympy_relation(values):
-    assert values["domain-completeness"] == tex.display(
-        tex.relation(data.domain_completeness, project_names())
-    )
-    assert r"V_1 \cup V_0 \cup V_- &= V" in values["domain-completeness"]
-
-
-def test_zero_domain_complement_is_built_from_sympy_relation(values):
-    text = values["zero-domain-complement"]
-    assert text == tex.display(tex.expression(data.zero_domain_complement))
-    # Both sides of the equality, with the actual sets substituted.
-    assert tex.expression(data.zero_domain) + " = " in text
-    assert tex.expression(data.universe) + r" \setminus" in text
-    assert tex.expression(data.one_domain) in text
-    assert tex.expression(data.dont_care) in text
-    assert "V_" not in text
+def test_proof_checks_are_not_built_from_data(values):
+    """Partition checks are rendered by the tests, not by the generator."""
+    moved = {"domain-disjointness", "domain-completeness", "zero-domain-complement"}
+    assert not moved & set(values)
 
 
 def test_student_code_values_come_from_project_data(values):
@@ -202,6 +180,8 @@ def test_universe_symbol():
 
 
 def test_real_template_is_filled_completely_in_temp_dir(tmp_path):
+    if not gen.load_proofs():
+        pytest.skip("no proof fragments yet; run `uv run python build_docs.py`")
     digest = hashlib.sha256(REAL_TEMPLATE.read_bytes()).hexdigest()
     output = gen.generate(REAL_TEMPLATE, tmp_path / "01-function.md")
     text = output.read_text(encoding="utf-8")

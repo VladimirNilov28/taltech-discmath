@@ -7,22 +7,23 @@ except sorting of indices and string assembly.
 
 Standard expressions, sets and Boolean formulas are printed with SymPy's
 LaTeX printer. The teacher's notation for partially defined Boolean
-functions (V_1, V_0, V_-, Sigma/Pi decimal forms, "—" for volatile values)
+functions (V_1, V_0, V_{--}, Sigma/Pi decimal forms, "--" for volatile values)
 is implemented explicitly.
 """
 
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
-from sympy import Integer, latex as sympy_latex
+from sympy import Integer
+from sympy import latex as sympy_latex
 from sympy.logic.boolalg import BooleanFalse, BooleanTrue
 from sympy.printing.latex import LatexPrinter
 
-VOLATILE = "—"
+VOLATILE = "--"
 
 DOMAIN_ONE = "V_1"
 DOMAIN_ZERO = "V_0"
-DOMAIN_VOLATILE = "V_-"
+DOMAIN_VOLATILE = "V_{--}"
 DOMAIN_UNIVERSE = "V"
 HEX_DIGITS = "0123456789ABCDEF"
 
@@ -227,7 +228,7 @@ def sigma_form(
     variable_count: int,
     name: str = "f",
 ) -> str:
-    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) —``.
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) --``.
 
     The three components are separated by LaTeX thin spaces.
     """
@@ -243,7 +244,7 @@ def pi_form(
     variable_count: int,
     name: str = "f",
 ) -> str:
-    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) —``.
+    """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) --``.
 
     The three components are separated by LaTeX thin spaces.
     """
@@ -256,13 +257,13 @@ def pi_form(
 def truth_value(value: Any) -> str:
     """Format a truth-table value.
 
-    Accepts ``0``, ``1`` (Python or SymPy integers), ``"X"`` and ``"—"``;
-    both volatile spellings are normalized to ``"—"``.
+    Accepts ``0``, ``1`` (Python or SymPy integers), ``"X"``, ``"--"`` and
+    ``"--"``; all volatile spellings are normalized to ``"--"``.
 
     Raises:
         ValueError: For any other value.
     """
-    if isinstance(value, str) and value in {"X", VOLATILE}:
+    if isinstance(value, str) and value in {"X", "—", VOLATILE}:
         return VOLATILE
     if not isinstance(value, bool) and isinstance(value, (int, Integer)):
         if value in (0, 1):
@@ -312,7 +313,7 @@ def truth_table(
     header cells are then not wrapped in ``$...$``.
 
     Rows use the layout produced by ``src.function.generate_truth_table``:
-    ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "—"}``.
+    ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "--"}``.
     """
     if not rows:
         return r"\begin{tabular}{c}" "\n" r"\end{tabular}"
@@ -343,4 +344,3 @@ def truth_table(
         lines.append(" & ".join(cells) + r" \\")
     lines += [r"\hline", rf"\end{{{environment}}}"]
     return "\n".join(lines)
-
