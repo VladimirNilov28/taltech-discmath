@@ -207,22 +207,26 @@ def smallest_cover(primes, ones) -> tuple[int, int, int]:
     return (*best, checked)
 
 
-def karnaugh_table(values, grid) -> str:
-    """Markdown table of the map: value (index) in every cell."""
-    header = [r"$x_1x_2 \backslash x_3x_4$", *GRID_LABELS]
-    rows = []
+def karnaugh_array(values, grid) -> str:
+    """LaTeX array of the map: value (index) in every cell."""
+    lines = [
+        r"\begin{array}{c|cccc}",
+        r"x_1x_2 \backslash x_3x_4 & 00 & 01 & 11 & 10 \\",
+        r"\hline",
+    ]
     for label, row_values, row_indices in zip(GRID_LABELS, values, grid, strict=True):
-        cells = [
-            f"{value} ({index})"
+        cells = " & ".join(
+            f"{value}\\ ({index})"
             for value, index in zip(row_values, row_indices, strict=True)
-        ]
-        rows.append([label, *cells])
-    return tex.markdown_table(header, rows)
+        )
+        lines.append(f"{label} & {cells} \\\\")
+    lines.append(r"\end{array}")
+    return "\n".join(lines)
 
 
 def test_proof_kmap_table():
     values = karnaugh_values(one_domain, zero_domain, dont_care)
-    record("kmap-table", karnaugh_table(values, karnaugh_grid()))
+    record("kmap-table", tex.display(karnaugh_array(values, karnaugh_grid())))
 
 
 def test_proof_kmap_groups():
@@ -395,18 +399,23 @@ def test_proof_mccluskey_levels_and_table():
     )
 
     primes = sorted(prime_implicants(region), key=str)
-    header = [r"$\text{prime}$", *(str(i) for i in zeros)]
-    rows = []
+    header = " & ".join(str(i) for i in zeros)
+    lines = [
+        r"\begin{array}{c|" + "c" * len(zeros) + "}",
+        rf"\text{{prime}} & {header} \\",
+        r"\hline",
+    ]
     for k, term in enumerate(primes, 1):
-        marks = [r"$\times$" if value_at(term, i) else "" for i in zeros]
-        rows.append([f"$P_{{{k}}}$", *marks])
+        marks = " & ".join(r"\times" if value_at(term, i) else "" for i in zeros)
+        lines.append(f"P_{{{k}}} & {marks} \\\\")
+    lines.append(r"\end{array}")
     for i in zeros:
         assert any(value_at(term, i) for term in primes)
     record(
         "mccluskey-table",
         "Prime implicant table of the zero side: a cross marks each zero that a "
         "prime implicant covers. Every zero is covered.",
-        tex.markdown_table(header, rows),
+        tex.display("\n".join(lines)),
         tex.display(
             tex.aligned(
                 [(f"P_{{{k}}}", tex.mdnf(term)) for k, term in enumerate(primes, 1)]

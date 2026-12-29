@@ -111,11 +111,10 @@ def test_decimal_representations_come_from_project_data(values):
     assert "—" in expected and "Σ" in expected and "Π" in expected
 
 
-def test_truth_table_is_a_markdown_table(values):
+def test_truth_table_is_a_math_array(values):
     table = values["truth-table"]
-    lines = table.split("\n")
-    assert lines[0].startswith("| N |")
-    assert len(lines) == 2 + 16  # header, divider, 16 rows
+    assert table.startswith("$$\n\\begin{array}")
+    assert table.count(r" \\") == 17  # 16 rows + header
     assert "X" not in table
 
 

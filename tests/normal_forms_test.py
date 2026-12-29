@@ -271,29 +271,25 @@ def test_proof_item4_steps():
 def test_proof_item4_truth_tables():
     """Truth tables of MDNK, of the DNF from MKNK and of MKNK on all 16 rows."""
     dnf = simplified_mknk_dnf()
-    header = [
-        "N",
-        "$x_1$",
-        "$x_2$",
-        "$x_3$",
-        "$x_4$",
-        r"$\text{MDNK}$",
-        r"$\text{DNF}$",
-        r"$\text{MKNK}$",
+    lines = [
+        r"\begin{array}{c|cccc|c|c|c}",
+        r"N & x_1 & x_2 & x_3 & x_4 & \text{MDNK} & \text{DNF} & \text{MKNK} \\",
+        r"\hline",
     ]
-    rows = []
     for index in range(16):
         bits = format(index, "04b")
         values = [
             int(bool(value_at(expression, index)))
             for expression in (mdnk(), dnf, mknk())
         ]
-        rows.append([str(index), *bits, *map(str, values)])
+        cells = " & ".join(bits) + " & " + " & ".join(map(str, values))
+        lines.append(f"{index} & {cells} \\\\")
+    lines.append(r"\end{array}")
     record(
         "item4-truth-tables",
         "Truth tables of the three forms. The DNF from MKNK agrees with MKNK on "
         "every row. MDNK differs on rows 13 and 15.",
-        tex.markdown_table(header, rows),
+        tex.display("\n".join(lines)),
     )
 
 

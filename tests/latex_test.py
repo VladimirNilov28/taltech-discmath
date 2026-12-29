@@ -301,20 +301,17 @@ def test_truth_table_accepts_sympy_integer_index():
     assert tex.truth_table(rows).split("\n")[4] == r"0 & 0 & 1 \\"
 
 
-def test_truth_table_markdown_rows_and_headers():
+def test_truth_table_math_mode_uses_array_without_dollars():
     rows = [{"index": 0, "variables": (0,), "value": "X"}]
-    assert tex.truth_table_markdown(rows).split("\n") == [
-        "| N | $x_1$ | $f$ |",
-        "| --- | --- | --- |",
-        "| 0 | 0 | — |",
+    assert tex.truth_table(rows, math_mode=True).split("\n") == [
+        r"\begin{array}{c|c|c}",
+        r"\hline",
+        r"N & x_1 & f \\",
+        r"\hline",
+        r"0 & 0 & — \\",
+        r"\hline",
+        r"\end{array}",
     ]
-
-
-def test_markdown_table_rejects_pipe_and_ragged_rows():
-    with pytest.raises(ValueError):
-        tex.markdown_table(["a"], [["b|c"]])
-    with pytest.raises(ValueError):
-        tex.markdown_table(["a", "b"], [["only one"]])
 
 
 def test_decimal_forms_separate_components_with_thin_spaces():

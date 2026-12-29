@@ -124,7 +124,7 @@ def build_values(data: Any = function_data) -> dict[str, str]:
                 tex.display(tex.pi_form(zero, volatile, variable_count)),
             ]
         ),
-        "truth-table": tex.truth_table_markdown(rows),
+        "truth-table": tex.display(tex.truth_table(rows, math_mode=True)),
     }
 
 
