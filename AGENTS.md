@@ -32,16 +32,15 @@ Read this before changing anything. It records decisions made in chat, so they a
 - Pass domains as arguments to functions. Do not read module globals inside library functions. The student's code stays hardcoded in `src/function.py` for now; it will be adapted at the end.
 - Tests check rules (membership, coverage, equivalence on the domains), not copied answers. Hand-checked examples are allowed when marked as such.
 - Obsidian math: `$...$` inline, `$$` on their own lines for display. No `\(` / `\[`. Placeholders use HTML comments `<!-- GENERATED: name -->`.
-- A proof fragment `build/proofs/proof-<name>.md` needs a matching placeholder in the template, otherwise `build_docs.py` fails.
+- Each template gets only the values it names. A proof fragment `build/proofs/proof-<name>.md` is used only by a template that has the placeholder `<!-- GENERATED: proof-<name> -->`. A name a template does not use is ignored.
 
-## Current state (2026-12-28)
-- Task 1 (`docs/01-function.md`) is done and generated. Commits: `5337ca9`, `ea5a80c`, `38aaf75`.
-- Task 2 (minimization) is in progress, in `src/minimization.py` and `tests/minimization_test.py`:
-  - done and tested: `row_assignment`, `minterm`, `value_at`, `merge`, `prime_implicants`, `minimal_cover`, `minimal_dnf`, `minimal_cnf` (the last four were written ahead of the agreed order; the student has not yet walked through them);
-  - Karnaugh map: `karnaugh_grid` (Gray order, step 1), `karnaugh_values` (cell values as SymPy objects, step 2), `rectangle` (step 3).
-  - Next: step 4, choose rectangles that contain only 1s and volatile cells and are not inside a bigger rectangle; compare them with the prime implicants; then the minimal cover.
-- Task 2 item 3 is done: `docs/02-minimization.md` is generated from `templates/02-minimization.md`. MDNK by Karnaugh map, MKNK by McCluskey, equality check, minimality checks, and the alternative minimal forms (3 for MDNK).
-- Still open for task 2: items 4–6 (MKNK to DNF by algebra and comparison; Complete DNF, Reduced DNF; Complete CNF) as templates `03-normal-forms.md`; Shannon (items 7–8), residual functions (item 9), Reed–Muller (item 10) in templates 04–06; updating `PROGRESS.md`.
+## Current state
+- Task 1 (`docs/01-function.md`) is done. Commits: `5337ca9`, `ea5a80c`, `38aaf75`.
+- Task 2 (minimization) is done for items 3–6, in three documents:
+  - `docs/02-minimization.md` (item 3): MDNK by Karnaugh map, MKNK by McCluskey, equality check, minimality checks, alternative minimal forms (3 for MDNK, we chose M_2).
+  - `docs/03-normal-forms.md` (items 4–6): MKNK expanded and simplified to a DNF (6 terms; same function as MKNK, different from MDNK on the volatile rows 13 and 15); complete DNF (6 prime implicants); reduced DNF (5 terms, equal to MDNK); complete CNF (6 clauses).
+- Source code: `src/minimization.py`, `src/normal_forms.py`; tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`.
+- Still open: items 7–8 (Shannon expansion, template `04-shannon-expansion.md`), item 9 (residual functions, `05-residual-functions.md`), item 10 (Reed–Muller, `06-reed-muller.md`), updating `PROGRESS.md`. Templates 04–06 are still empty stubs.
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.

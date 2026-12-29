@@ -333,7 +333,7 @@ def test_proof_equality_of_mdnk_and_mknk():
 def test_proof_kmap_alternative_minimal_forms():
     """The homework allows any minimal form; list all of them and name the chosen one."""
     ones = {int(i) for i in one_domain}
-    primes = list(karnaugh_groups(one_domain, dont_care))
+    primes = sorted(karnaugh_groups(one_domain, dont_care), key=str)
     best = None
     minimal_covers = []
     for size in range(1, len(primes) + 1):

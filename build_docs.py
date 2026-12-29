@@ -34,8 +34,14 @@ TEMPLATE = ROOT / "templates" / "01-function.md"
 OUTPUT = ROOT / "docs" / "01-function.md"
 MINIMIZATION_TEMPLATE = ROOT / "templates" / "02-minimization.md"
 MINIMIZATION_OUTPUT = ROOT / "docs" / "02-minimization.md"
+NORMAL_FORMS_TEMPLATE = ROOT / "templates" / "03-normal-forms.md"
+NORMAL_FORMS_OUTPUT = ROOT / "docs" / "03-normal-forms.md"
 # (template, output) pairs built by main().
-DOCUMENTS = ((TEMPLATE, OUTPUT), (MINIMIZATION_TEMPLATE, MINIMIZATION_OUTPUT))
+DOCUMENTS = (
+    (TEMPLATE, OUTPUT),
+    (MINIMIZATION_TEMPLATE, MINIMIZATION_OUTPUT),
+    (NORMAL_FORMS_TEMPLATE, NORMAL_FORMS_OUTPUT),
+)
 
 PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
 PROOF_PREFIX = "proof-"

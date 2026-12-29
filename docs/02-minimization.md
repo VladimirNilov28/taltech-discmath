@@ -62,12 +62,12 @@ $$
 
 The minimal form is not unique. Several covers have the same number of terms and literals, and the homework allows any of them:
 
-There are 3 minimal forms with 5 terms and 15 literals. The homework allows any of them. I chose the one in Section 2.2, which is M_2 below.
+There are 3 minimal forms with 5 terms and 15 literals. The homework allows any of them. I chose the one in Section 2.2, which is M_1 below.
 
 $$
 \begin{aligned}
-M_{1} &= \left(x_{4} \wedge \neg x_{1}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3}\right) \vee \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right) \\
-M_{2} &= \left(x_{2} \wedge x_{4}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3}\right) \vee \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right) \\
+M_{1} &= \left(x_{2} \wedge x_{4}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3}\right) \vee \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right) \\
+M_{2} &= \left(x_{4} \wedge \neg x_{1}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3}\right) \vee \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right) \\
 M_{3} &= \left(x_{4} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3}\right) \vee \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right)
 \end{aligned}
 $$
