@@ -43,7 +43,7 @@ The terms that never merge are the prime implicants. The prime implicant table s
 
 <!-- GENERATED: proof-mccluskey-table -->
 
-Their minimal cover gives MKNK. The cover is checked by brute force, as above:
+I checked the minimal cover by brute force, as above:
 
 <!-- GENERATED: proof-mccluskey-mknk -->
 

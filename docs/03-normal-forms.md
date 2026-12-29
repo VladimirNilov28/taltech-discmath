@@ -57,7 +57,7 @@ $$
 
 Then I compare the two functions:
 
-The DNF obtained from MKNK is the same function as MKNK. Its terms are not the same as the terms of MDNK, and the two functions differ only on the volatile rows listed below.
+The DNF from MKNK, its number of terms, and its terms compared with MDNK.
 
 $$
 \begin{aligned}
@@ -72,7 +72,7 @@ The two forms may differ because each one assigns the volatile-domain $V^{-}$ on
 
 ## 3.3 Item 5: complete DNF and reduced DNF
 
-The **complete DNF** is the disjunction of all prime implicants of the fully defined function that MDNK gives. A prime implicant cannot be shortened without covering a zero. The complete DNF can contain terms that are not needed for a minimal cover.
+The **complete DNF** is the disjunction of all prime implicants of the fully defined function that MDNK gives. It is not the canonical DNF, which has one minterm for each one-vector. A prime implicant cannot be shortened without covering a zero. The complete DNF can contain terms that are not needed for a minimal cover.
 
 The **reduced DNF** starts from the complete DNF. I delete a term or a literal only if the function stays the same. I search all forms that can be reached this way, and I keep the one with the fewest terms, and then the fewest literals.
 
@@ -98,7 +98,7 @@ The reduced DNF has the same terms as MDNK. This is a check, not an assumption: 
 
 The complete DNF has one term more. It is the term below. It is an implicant, but it is not needed to cover the ones:
 
-The complete DNF has one term more than the reduced DNF. The term is not needed to cover the ones of MDNK's function.
+The extra term of the complete DNF, which the reduced DNF omits.
 
 $$
 \begin{aligned}

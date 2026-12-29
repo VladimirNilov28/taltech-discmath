@@ -43,7 +43,8 @@ Read this before changing anything. It records decisions made in chat, so they a
 - Task 2 items 7–8: `docs/04-shannon-expansion.md`. Code in `src/shannon_expansion.py` (underscore, because Python cannot import names with hyphens). Item 7 uses the most frequent variable(s) of MDNK; ties expand over all tied variables. Item 8 uses two free variables, one if item 7 used two. We chose x1 and x3 for item 8.
 - Source code: `src/minimization.py`, `src/normal_forms.py`, `src/shannon_expansion.py`. Tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`, `tests/shannon_expansion_test.py`.
 - Task 2 item 9: `docs/05-residual-functions.md`, code in `src/residual_functions.py`. Residuals at x2=0 and x1=1 are eight-row truth tables (Markdown tables, not LaTeX arrays, because GitHub does not draw `\hline`); residual at x4=1 is a minimal DNF.
-- Still open: item 10 (Reed–Muller, `templates/06-reed-muller.md`); final combined document. Template 06 is still an empty stub.
+- Task 2 item 10: `docs/06-reed-muller.md`, code in `src/reed_muller.py` (`reed_muller_form` in `src/latex.py`). Method from slides 169-173: disjoint cover of the ONE-domain, each term expanded with x = not x XOR 1, terms added by XOR. Checked by the 16-row rule, by brute force over all 2^16 polynomials (the form is unique), and by the Moebius transform.
+- Still open: the final combined document (all tasks in one file, title page to be added at the end).
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.

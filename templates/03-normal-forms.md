@@ -30,7 +30,7 @@ The two forms may differ because each one assigns the volatile-domain $V^{-}$ on
 
 ## 3.3 Item 5: complete DNF and reduced DNF
 
-The **complete DNF** is the disjunction of all prime implicants of the fully defined function that MDNK gives. A prime implicant cannot be shortened without covering a zero. The complete DNF can contain terms that are not needed for a minimal cover.
+The **complete DNF** is the disjunction of all prime implicants of the fully defined function that MDNK gives. It is not the canonical DNF, which has one minterm for each one-vector. A prime implicant cannot be shortened without covering a zero. The complete DNF can contain terms that are not needed for a minimal cover.
 
 The **reduced DNF** starts from the complete DNF. I delete a term or a literal only if the function stays the same. I search all forms that can be reached this way, and I keep the one with the fewest terms, and then the fewest literals.
 

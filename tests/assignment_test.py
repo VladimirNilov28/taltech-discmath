@@ -191,7 +191,7 @@ def test_real_template_is_filled_completely_in_temp_dir(tmp_path):
     text = output.read_text(encoding="utf-8")
 
     assert "GENERATED" not in text
-    assert text.startswith("# Individual Partially Defined Boolean Function")
+    assert text.startswith("# 1. Individual Partially Defined Boolean Function")
     assert tex.display(tex.sigma_form(data.one_domain, data.dont_care, 4)) in text
     # Obsidian math: no \( \) \[ \] delimiters, no doubled command backslashes.
     for old in (r"\(", r"\)", r"\[", r"\]"):

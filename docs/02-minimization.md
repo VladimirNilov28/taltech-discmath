@@ -79,13 +79,13 @@ For the zero side the region is the zero-domain together with the volatile-domai
 
 The merging goes level by level. Level $0$ holds the minterms. Two terms merge when they differ in exactly one variable, and that variable is replaced by a dash in the result:
 
-McCluskey merging of the zero side. Level 0 holds the minterms of V^{0} and V^{-}. Two terms merge when they differ in one variable.
+Number of terms on each level of the merging, with L_{0} the minterms. Each merge lowers the number of literals by one.
 
 $$
 \begin{aligned}
 L_{0} &= 9 \text{ terms} \\
 L_{1} &= 8 \text{ terms} \\
-L_{2} &= 1 \text{ terms}
+L_{2} &= 1 \text{ term}
 \end{aligned}
 $$
 
@@ -117,9 +117,9 @@ P_{6} &= x_{3} \wedge \neg x_{1} \wedge \neg x_{2}
 \end{aligned}
 $$
 
-Their minimal cover gives MKNK. The cover is checked by brute force, as above:
+I checked the minimal cover by brute force, as above:
 
-McCluskey merging on the zero side gives 6 prime implicants of the negation. Their minimal cover gives MKNK by De Morgan.
+The negation has 6 prime implicants. De Morgan's law turns them into MKNK.
 
 $$
 \begin{aligned}
@@ -132,7 +132,7 @@ I checked all 63 subsets of the prime implicants. Minimum: 5 terms, 15 literals.
 
 ## 2.4 Comparison of MDNK and MKNK
 
-MDNK and MKNK are not logically equal as functions. They differ only on volatile rows, which the homework allows.
+The rows where MDNK and MKNK differ, compared with the volatile-domain.
 
 $$
 \begin{aligned}

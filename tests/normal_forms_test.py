@@ -137,9 +137,7 @@ def test_proof_item4_comparison():
     dnf = simplified_mknk_dnf()
     record(
         "item4-comparison",
-        "The DNF obtained from MKNK is the same function as MKNK. Its terms are "
-        "not the same as the terms of MDNK, and the two functions differ only on "
-        "the volatile rows listed below.",
+        "The DNF from MKNK, its number of terms, and its terms compared with MDNK.",
         tex.display(
             tex.aligned(
                 [
@@ -302,7 +300,6 @@ def test_proof_item5_removed_term():
     (term,) = removed
     record(
         "item5-removed-term",
-        "The complete DNF has one term more than the reduced DNF. The term is not "
-        "needed to cover the ones of MDNK's function.",
+        "The extra term of the complete DNF, which the reduced DNF omits.",
         tex.display(tex.aligned([(r"\text{not needed}", tex.mdnf(term))])),
     )

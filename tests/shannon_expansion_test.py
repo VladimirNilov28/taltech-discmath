@@ -233,8 +233,7 @@ def test_proof_item7_rule():
     )
     record(
         "shannon-item7",
-        "Item 7 uses the most frequent variable of MDNK. It is unique, so the "
-        "expansion uses one variable.",
+        "Variables chosen by item 7, and the Shannon expansion of MDNK over them.",
         tex.display(
             tex.aligned(
                 [

@@ -293,8 +293,8 @@ def test_proof_mccluskey_mknk_and_its_minimality():
     assert (len(terms), literal_count(terms)) == (fewest_terms, fewest_literals)
     record(
         "mccluskey-mknk",
-        f"McCluskey merging on the zero side gives {len(primes)} prime implicants "
-        "of the negation. Their minimal cover gives MKNK by De Morgan.",
+        f"The negation has {len(primes)} prime implicants. "
+        "De Morgan's law turns them into MKNK.",
         tex.display(
             tex.aligned(
                 [
@@ -324,8 +324,7 @@ def test_proof_equality_of_mdnk_and_mknk():
     assert all(value_at(mdnk, i) == value_at(mknk, i) for i in defined)
     record(
         "equality",
-        "MDNK and MKNK are not logically equal as functions. They differ only on "
-        "volatile rows, which the homework allows.",
+        "The rows where MDNK and MKNK differ, compared with the volatile-domain.",
         tex.display(
             tex.aligned(
                 [
@@ -387,14 +386,14 @@ def test_proof_mccluskey_levels_and_table():
     rows = [
         (
             f"L_{{{k}}}",
-            rf"{len(level)} \text{{ terms}}",
+            rf"{len(level)} \text{{ {'term' if len(level) == 1 else 'terms'}}}",
         )
         for k, level in enumerate(levels)
     ]
     record(
         "mccluskey-levels",
-        "McCluskey merging of the zero side. Level 0 holds the minterms of "
-        "V^{0} and V^{-}. Two terms merge when they differ in one variable.",
+        "Number of terms on each level of the merging, with L_{0} the minterms. "
+        "Each merge lowers the number of literals by one.",
         tex.display(tex.aligned(rows)),
     )
 

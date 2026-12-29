@@ -40,6 +40,8 @@ SHANNON_TEMPLATE = ROOT / "templates" / "04-shannon-expansion.md"
 SHANNON_OUTPUT = ROOT / "docs" / "04-shannon-expansion.md"
 RESIDUAL_TEMPLATE = ROOT / "templates" / "05-residual-functions.md"
 RESIDUAL_OUTPUT = ROOT / "docs" / "05-residual-functions.md"
+REED_MULLER_TEMPLATE = ROOT / "templates" / "06-reed-muller.md"
+REED_MULLER_OUTPUT = ROOT / "docs" / "06-reed-muller.md"
 # (template, output) pairs built by main().
 DOCUMENTS = (
     (TEMPLATE, OUTPUT),
@@ -47,6 +49,7 @@ DOCUMENTS = (
     (NORMAL_FORMS_TEMPLATE, NORMAL_FORMS_OUTPUT),
     (SHANNON_TEMPLATE, SHANNON_OUTPUT),
     (RESIDUAL_TEMPLATE, RESIDUAL_OUTPUT),
+    (REED_MULLER_TEMPLATE, REED_MULLER_OUTPUT),
 )
 
 PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")

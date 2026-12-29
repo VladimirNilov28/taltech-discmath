@@ -354,3 +354,21 @@ def truth_table(
         lines.append(" & ".join(cells) + r" \\")
     lines += [r"\hline", rf"\end{{{environment}}}"]
     return "\n".join(lines)
+
+
+def reed_muller_form(monomials) -> str:
+    r"""Reed-Muller polynomial as an XOR of monomials, for example ``1 \oplus x_{1}``.
+
+    Each monomial is a set of variable positions 0..3; the empty set is the constant 1.
+    Monomials are ordered by degree, then by position.
+    """
+    ordered = sorted(monomials, key=lambda m: (len(m), sorted(m)))
+    if not ordered:
+        return "0"
+    parts = []
+    for monomial in ordered:
+        if not monomial:
+            parts.append("1")
+        else:
+            parts.append("".join(f"x_{{{k + 1}}}" for k in sorted(monomial)))
+    return r" \oplus ".join(parts)

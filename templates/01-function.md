@@ -1,4 +1,4 @@
-# Individual Partially Defined Boolean Function
+# 1. Individual Partially Defined Boolean Function
 
 ## 1.1 Objective
 
@@ -110,7 +110,7 @@ Both expressions describe the same partially defined function: the same defined 
 
 ## 1.8 Truth Table
 
-The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V^{1}$, $0$ on $V^{0}$, and — on $V^{-}$.
+The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V^{1}$, $0$ on $V^{0}$, and an em dash on $V^{-}$.
 
 <!-- GENERATED: truth-table -->
 

@@ -49,7 +49,7 @@ $$
 
 The rule of item 7 for ties is: if two, three or four variables occur equally often and most often, I expand over all of them together. In this function $x_2$ is unique, so the expansion uses one variable.
 
-Item 7 uses the most frequent variable of MDNK. It is unique, so the expansion uses one variable.
+Variables chosen by item 7, and the Shannon expansion of MDNK over them.
 
 $$
 \begin{aligned}
