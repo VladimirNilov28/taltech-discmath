@@ -32,6 +32,10 @@ from tests.proof import PROOF_DIR  # noqa: E402
 
 TEMPLATE = ROOT / "templates" / "01-function.md"
 OUTPUT = ROOT / "docs" / "01-function.md"
+MINIMIZATION_TEMPLATE = ROOT / "templates" / "02-minimization.md"
+MINIMIZATION_OUTPUT = ROOT / "docs" / "02-minimization.md"
+# (template, output) pairs built by main().
+DOCUMENTS = ((TEMPLATE, OUTPUT), (MINIMIZATION_TEMPLATE, MINIMIZATION_OUTPUT))
 
 PLACEHOLDER = re.compile(r"<!--\s*GENERATED:\s*([A-Za-z0-9_-]+)\s*-->")
 PROOF_PREFIX = "proof-"
@@ -168,7 +172,15 @@ def generate(
             f"No proof fragment for {missing_proofs}; run `uv run python build_docs.py`"
         )
 
-    values = {**build_values(data), **proofs}
+    # Each template gets only the values it names, so one template's
+    # proof fragments never have to appear in another template.
+    calculations = build_values(data)
+    values = {}
+    for name in needed:
+        if name in proofs:
+            values[name] = proofs[name]
+        elif name in calculations:
+            values[name] = calculations[name]
     document = fill_template(template, values)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(document, encoding="utf-8", newline="\n")
@@ -187,12 +199,13 @@ def main() -> int:
     if not run_tests():
         print("Error: tests failed; the document was not built.", file=sys.stderr)
         return 1
-    try:
-        path = generate()
-    except (AssignmentError, OSError) as error:
-        print(f"Error: {error}", file=sys.stderr)
-        return 1
-    print(f"Wrote {path}")
+    for template, output in DOCUMENTS:
+        try:
+            path = generate(template, output)
+        except (AssignmentError, OSError) as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 1
+        print(f"Wrote {path}")
     return 0
 
 

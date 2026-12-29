@@ -40,7 +40,8 @@ Read this before changing anything. It records decisions made in chat, so they a
   - done and tested: `row_assignment`, `minterm`, `value_at`, `merge`, `prime_implicants`, `minimal_cover`, `minimal_dnf`, `minimal_cnf` (the last four were written ahead of the agreed order; the student has not yet walked through them);
   - Karnaugh map: `karnaugh_grid` (Gray order, step 1), `karnaugh_values` (cell values as SymPy objects, step 2), `rectangle` (step 3).
   - Next: step 4, choose rectangles that contain only 1s and volatile cells and are not inside a bigger rectangle; compare them with the prime implicants; then the minimal cover.
-- Still open for task 2: a minimality test; item 4 (MKNK to DNF by algebra, comparison with MDNF); items 5–6 (Complete DNF, Reduced DNF, Complete CNF); filling `templates/02-minimization.md` and the other templates 03–06; updating `PROGRESS.md`.
+- Task 2 item 3 is done: `docs/02-minimization.md` is generated from `templates/02-minimization.md`. MDNK by Karnaugh map, MKNK by McCluskey, equality check, minimality checks, and the alternative minimal forms (3 for MDNK).
+- Still open for task 2: items 4–6 (MKNK to DNF by algebra and comparison; Complete DNF, Reduced DNF; Complete CNF) as templates `03-normal-forms.md`; Shannon (items 7–8), residual functions (item 9), Reed–Muller (item 10) in templates 04–06; updating `PROGRESS.md`.
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.

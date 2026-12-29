@@ -13,6 +13,7 @@ from sympy import And, Integer, Not, Or, Symbol, false, symbols, to_cnf
 X = symbols("x1:5")  # (x1, x2, x3, x4)
 N_VARIABLES = len(X)
 GRAY_ORDER = (0, 1, 3, 2)
+RECTANGLE_SIZES = (1, 2, 4)  # a rectangle in a 4x4 map has 1, 2 or 4 cells per side
 VOLATILE_CELL = Symbol("—")
 
 
@@ -129,4 +130,54 @@ def karnaugh_values(one_domain, zero_domain, volatile_domain) -> list[list]:
 
 
 def rectangle(row: int, col: int, height: int, width: int) -> frozenset[int]:
-    """"""
+    """Indices of the rectangle with top-left corner (row, col), wrapping at edges."""
+    grid = karnaugh_grid()
+    return frozenset(
+        grid[(row + dr) % 4][(col + dc) % 4]
+        for dr in range(height)
+        for dc in range(width)
+    )
+
+
+def term_of_cells(cells: frozenset[int]):
+    """Term that is 1 exactly on ``cells`` (a rectangle is a subcube).
+
+    A variable is kept when it has the same bit in every cell; otherwise it
+    disappears from the term.
+    """
+    bit_rows = [format(index, f"0{N_VARIABLES}b") for index in cells]
+    literals = []
+    for position, variable in enumerate(X):
+        bits = {row[position] for row in bit_rows}
+        if bits == {"1"}:
+            literals.append(variable)
+        elif bits == {"0"}:
+            literals.append(Not(variable))
+    return And(*literals)
+
+
+def karnaugh_groups(one_domain, volatile_domain) -> set:
+    """Prime rectangles of the map that hold only ones and volatile cells.
+
+    Returns the same terms as prime_implicants on the same region.
+    """
+    allowed = {int(i) for i in one_domain} | {int(i) for i in volatile_domain}
+    candidates = set()
+    for height in RECTANGLE_SIZES:
+        for width in RECTANGLE_SIZES:
+            for row in range(4):
+                for col in range(4):
+                    cells = rectangle(row, col, height, width)
+                    if cells <= allowed:
+                        candidates.add(cells)
+    # A group is prime when no other allowed group contains it.
+    primes = {
+        cells for cells in candidates if not any(cells < other for other in candidates)
+    }
+    return {term_of_cells(cells) for cells in primes}
+
+
+def karnaugh_mdnf(one_domain, volatile_domain):
+    """MDNF read from the Karnaugh map: smallest cover of the ones by groups."""
+    ones = {int(i) for i in one_domain}
+    return minimal_cover(karnaugh_groups(one_domain, volatile_domain), ones)
