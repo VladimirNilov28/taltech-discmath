@@ -6,17 +6,17 @@ This part covers items 7 and 8 of the homework. I take the minimal disjunctive n
 
 ## 4.2 Subfunctions
 
-A **subfunction** (cofactor) is obtained by fixing some variables to constants. For a function $f$ and a variable $x_i$ the two subfunctions are $f|_{x_i=0}$ and $f|_{x_i=1}$. Each is a function of fewer variables. I simplify each subfunction to a DNF.
+A **subfunction** (cofactor) is obtained by fixing some variables to constants. For a function $f$ and a variable $x_i$ the two subfunctions are $f\mid_{x_i=0}$ and $f\mid_{x_i=1}$. Each is a function of fewer variables. I simplify each subfunction to a DNF.
 
 ## 4.3 Disjunctive Shannon expansion
 
 For one variable the expansion is
 
 $$
-f = \bar{x}_i \cdot f|_{x_i=0} \vee x_i \cdot f|_{x_i=1}
+f = \bar{x}_i \cdot f\mid_{x_i=0} \vee x_i \cdot f\mid_{x_i=1}
 $$
 
-Exactly one of the two terms is active for every assignment of $x_i$. For $x_i=0$ the formula equals $f|_{x_i=0}$, and for $x_i=1$ it equals $f|_{x_i=1}$. So the formula is the same function as $f$.
+Exactly one of the two terms is active for every assignment of $x_i$. For $x_i=0$ the formula equals $f\mid_{x_i=0}$, and for $x_i=1$ it equals $f\mid_{x_i=1}$. So the formula is the same function as $f$.
 
 For $k$ variables the expansion has $2^k$ terms, one for each assignment of the chosen variables. Each term is the literals of the assignment joined by AND with the subfunction at that assignment.
 

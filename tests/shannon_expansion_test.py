@@ -153,7 +153,7 @@ def test_proof_shannon_two_variables():
     f = mdnk()
     parts = subfunctions(f, [x1, x3])
     rows = [
-        (rf"f|_{{x_1={a},\,x_3={b}}}", tex.mdnf(parts[(a, b)]))
+        (rf"f|_{{x_1={a},\ x_3={b}}}", tex.mdnf(parts[(a, b)]))
         for a in (0, 1)
         for b in (0, 1)
     ]
@@ -226,7 +226,11 @@ def test_item8_rejects_impossible_counts():
 def test_proof_item7_rule():
     f = mdnk()
     variables = item7_variables(f)
-    shown = r"\{" + ", ".join(f"x_{{{X.index(v) + 1}}}" for v in variables) + r"\}"
+    shown = (
+        r"\lbrace "
+        + ", ".join(f"x_{{{X.index(v) + 1}}}" for v in variables)
+        + r"\rbrace "
+    )
     record(
         "shannon-item7",
         "Item 7 uses the most frequent variable of MDNK. It is unique, so the "
