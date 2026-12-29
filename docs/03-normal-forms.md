@@ -28,6 +28,34 @@ $$
 
 The result is the same function as MKNK on all sixteen rows. Its terms are not the same as the terms of MDNK. The two functions differ only on the rows listed below, and both rows are volatile. The homework asks for a transformation only when the two functions are equal, so here I only explain the difference:
 
+The truth tables of MDNK, of the DNF and of MKNK are below. The DNF agrees with MKNK on all rows:
+
+Truth tables of the three forms. The DNF from MKNK agrees with MKNK on every row. MDNK differs on rows 13 and 15.
+
+$$
+\begin{array}{c|cccc|c|c|c}
+N & x_1 & x_2 & x_3 & x_4 & \text{MDNK} & \text{DNF} & \text{MKNK} \\\hline
+0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 \\
+1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 \\
+2 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+3 & 0 & 0 & 1 & 1 & 0 & 0 & 0 \\
+4 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+5 & 0 & 1 & 0 & 1 & 1 & 1 & 1 \\
+6 & 0 & 1 & 1 & 0 & 1 & 1 & 1 \\
+7 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\
+8 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+9 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+10 & 1 & 0 & 1 & 0 & 1 & 1 & 1 \\
+11 & 1 & 0 & 1 & 1 & 0 & 0 & 0 \\
+12 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+13 & 1 & 1 & 0 & 1 & 1 & 0 & 0 \\
+14 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+15 & 1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+\end{array}
+$$
+
+Then I compare the two functions:
+
 The DNF obtained from MKNK is the same function as MKNK. Its terms are not the same as the terms of MDNK, and the two functions differ only on the volatile rows listed below.
 
 $$
@@ -35,7 +63,7 @@ $$
 \text{DNF from MKNK} &= \left(x_{2} \wedge x_{3} \wedge \neg x_{1}\right) \vee \left(x_{2} \wedge x_{4} \wedge \neg x_{1}\right) \vee \left(x_{4} \wedge \neg x_{1} \wedge \neg x_{3}\right) \vee \left(\neg x_{1} \wedge \neg x_{2} \wedge \neg x_{3}\right) \vee \left(x_{1} \wedge x_{2} \wedge \neg x_{3} \wedge \neg x_{4}\right) \vee \left(x_{1} \wedge x_{3} \wedge \neg x_{2} \wedge \neg x_{4}\right) \\
 \text{terms} &= 6 \\
 \text{MDNK terms} &= 5 \\
-D &= \{13, 15\}
+D &= \lbrace 13, 15 \rbrace
 \end{aligned}
 $$
 
@@ -66,6 +94,16 @@ $$
 $$
 
 The reduced DNF has the same terms as MDNK. This is a check, not an assumption: the terms were produced by the search above.
+
+The complete DNF has one term more. It is the term below. It is an implicant, but it is not needed to cover the ones:
+
+The complete DNF has one term more than the reduced DNF. The term is not needed to cover the ones of MDNK's function.
+
+$$
+\begin{aligned}
+\text{not needed} &= x_{4} \wedge \neg x_{1} \wedge \neg x_{3}
+\end{aligned}
+$$
 
 ## 3.4 Item 6: complete CNF
 

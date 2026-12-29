@@ -53,18 +53,34 @@ def merge(first, second):
     return And(*(literals_first & literals_second))
 
 
+def merge_level(terms: set) -> tuple[set, set]:
+    """One McCluskey step: the merged terms and the terms that were merged."""
+    merged_terms = set()
+    used = set()
+    for first, second in combinations(terms, 2):
+        merged = merge(first, second)
+        if merged is not None:
+            merged_terms.add(merged)
+            used.update({first, second})
+    return merged_terms, used
+
+
+def mccluskey_levels(region: set[int]) -> list[set]:
+    """All levels of McCluskey merging: the minterms, then the merged terms."""
+    levels = []
+    current = {minterm(index) for index in region}
+    while current:
+        levels.append(current)
+        current, _ = merge_level(current)
+    return levels
+
+
 def prime_implicants(region: set[int]) -> set:
     """All prime implicants of a region of rows (McCluskey merging)."""
-    current = {minterm(index) for index in region}
     primes = set()
+    current = {minterm(index) for index in region}
     while current:
-        next_level = set()
-        used = set()
-        for first, second in combinations(current, 2):
-            merged = merge(first, second)
-            if merged is not None:
-                next_level.add(merged)
-                used.update({first, second})
+        next_level, used = merge_level(current)
         primes |= current - used
         current = next_level
     return primes

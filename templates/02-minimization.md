@@ -33,8 +33,17 @@ The minimal form is not unique. Several covers have the same number of terms and
 
 ## 2.3 McCluskey method for MKNK
 
-For the zero side the region is the zero-domain together with the volatile-domain. I merge neighbouring terms that differ in exactly one variable, as in the McCluskey method. The terms that cannot be merged further are the prime implicants of the negation of $f$. Their minimal cover is a DNF of $
-eg f$. By De Morgan's law its negation is a CNF of $f$, which is the MKNK.
+For the zero side the region is the zero-domain together with the volatile-domain. I merge neighbouring terms that differ in exactly one variable, as in the McCluskey method. The terms that cannot be merged further are the prime implicants of the negation of $f$. Their minimal cover is a DNF of $\neg f$. By De Morgan's law its negation is a CNF of $f$, which is the MKNK.
+
+The merging goes level by level. Level $0$ holds the minterms. Two terms merge when they differ in exactly one variable, and that variable is replaced by a dash in the result:
+
+<!-- GENERATED: proof-mccluskey-levels -->
+
+The terms that never merge are the prime implicants. The prime implicant table shows which zeros each prime implicant covers:
+
+<!-- GENERATED: proof-mccluskey-table -->
+
+Their minimal cover gives MKNK. The cover is checked by brute force, as above:
 
 <!-- GENERATED: proof-mccluskey-mknk -->
 

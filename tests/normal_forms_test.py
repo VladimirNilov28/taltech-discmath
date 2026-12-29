@@ -266,3 +266,42 @@ def test_proof_item4_steps():
         "Number of terms after each step of the expansion and simplification of MKNK.",
         tex.display(tex.aligned(rows)),
     )
+
+
+def test_proof_item4_truth_tables():
+    """Truth tables of MDNK, of the DNF from MKNK and of MKNK on all 16 rows."""
+    dnf = simplified_mknk_dnf()
+    lines = [
+        r"\begin{array}{c|cccc|c|c|c}",
+        r"N & x_1 & x_2 & x_3 & x_4 & \text{MDNK} & \text{DNF} & \text{MKNK} \\\hline",
+    ]
+    for index in range(16):
+        bits = format(index, "04b")
+        values = [
+            int(bool(value_at(expression, index)))
+            for expression in (mdnk(), dnf, mknk())
+        ]
+        cells = " & ".join(bits) + " & " + " & ".join(map(str, values))
+        lines.append(f"{index} & {cells} \\\\")
+    lines.append(r"\end{array}")
+    record(
+        "item4-truth-tables",
+        "Truth tables of the three forms. The DNF from MKNK agrees with MKNK on "
+        "every row. MDNK differs on rows 13 and 15.",
+        tex.display("\n".join(lines)),
+    )
+
+
+def test_proof_item5_removed_term():
+    """The term that the complete DNF has and the reduced DNF does not need."""
+    complete = set(dnf_terms(complete_dnf(mdnk())))
+    reduced = set(dnf_terms(reduced_dnf(mdnk())))
+    removed = complete - reduced
+    assert len(removed) == 1
+    (term,) = removed
+    record(
+        "item5-removed-term",
+        "The complete DNF has one term more than the reduced DNF. The term is not "
+        "needed to cover the ones of MDNK's function.",
+        tex.display(tex.aligned([(r"\text{not needed}", tex.mdnf(term))])),
+    )

@@ -12,6 +12,7 @@ from src.minimization import (
     karnaugh_groups,
     karnaugh_mdnf,
     karnaugh_values,
+    mccluskey_levels,
     merge,
     minimal_cnf,
     minimal_dnf,
@@ -214,7 +215,7 @@ def karnaugh_array(values, grid) -> str:
     ]
     for label, row_values, row_indices in zip(GRID_LABELS, values, grid, strict=True):
         cells = " & ".join(
-            f"{value}\\,({index})"
+            f"{value}\\ ({index})"
             for value, index in zip(row_values, row_indices, strict=True)
         )
         lines.append(f"{label} & {cells} \\\\")
@@ -229,10 +230,16 @@ def test_proof_kmap_table():
 
 def test_proof_kmap_groups():
     primes = sorted(karnaugh_groups(one_domain, dont_care), key=str)
-    rows = [(f"P_{{{k}}}", tex.mdnf(term)) for k, term in enumerate(primes, 1)]
+    rows = [
+        (
+            f"P_{{{k}}}",
+            rf"{tex.mdnf(term)} \quad \text{{cells}} {tex.finite_set(sorted(rows_where(term)))}",
+        )
+        for k, term in enumerate(primes, 1)
+    ]
     record(
         "kmap-groups",
-        f"The map has {len(primes)} prime groups. Each group is a term.",
+        f"The map has {len(primes)} prime groups. Each group is a term; its cells are listed.",
         tex.display(tex.aligned(rows)),
     )
 
@@ -359,4 +366,57 @@ def test_proof_kmap_alternative_minimal_forms():
         f"{best[1]} literals. The homework allows any of them. I chose the one "
         f"in Section 2.2, which is M_{chosen_index} below.",
         tex.display(tex.aligned(rows)),
+    )
+
+
+def test_mccluskey_levels_start_from_the_minterms_and_lose_one_literal_per_level():
+    zeros = {int(i) for i in zero_domain}
+    region = zeros | {int(i) for i in dont_care}
+    levels = mccluskey_levels(region)
+    assert levels[0] == {minterm(i) for i in region}
+    for level in levels[1:]:
+        literal_counts = {len(term.args) for term in level}
+        assert len(literal_counts) == 1, "all terms of a level have the same size"
+
+
+def test_proof_mccluskey_levels_and_table():
+    zeros = sorted(int(i) for i in zero_domain)
+    region = set(zeros) | {int(i) for i in dont_care}
+    levels = mccluskey_levels(region)
+    rows = [
+        (
+            f"L_{{{k}}}",
+            rf"{len(level)} \text{{ terms}}",
+        )
+        for k, level in enumerate(levels)
+    ]
+    record(
+        "mccluskey-levels",
+        "McCluskey merging of the zero side. Level 0 holds the minterms of "
+        "V^{0} and V^{-}. Two terms merge when they differ in one variable.",
+        tex.display(tex.aligned(rows)),
+    )
+
+    primes = sorted(prime_implicants(region), key=str)
+    header = " & ".join(str(i) for i in zeros)
+    lines = [
+        r"\begin{array}{c|" + "c" * len(zeros) + "}",
+        rf"\text{{prime}} & {header} \\\hline",
+    ]
+    for k, term in enumerate(primes, 1):
+        marks = " & ".join(r"\times" if value_at(term, i) else "" for i in zeros)
+        lines.append(f"P_{{{k}}} & {marks} \\\\")
+    lines.append(r"\end{array}")
+    for i in zeros:
+        assert any(value_at(term, i) for term in primes)
+    record(
+        "mccluskey-table",
+        "Prime implicant table of the zero side: a cross marks each zero that a "
+        "prime implicant covers. Every zero is covered.",
+        tex.display("\n".join(lines)),
+        tex.display(
+            tex.aligned(
+                [(f"P_{{{k}}}", tex.mdnf(term)) for k, term in enumerate(primes, 1)]
+            )
+        ),
     )

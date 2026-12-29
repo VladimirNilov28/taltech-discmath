@@ -18,6 +18,12 @@ After the expansion I simplify the result with three laws: a term that contains 
 
 The result is the same function as MKNK on all sixteen rows. Its terms are not the same as the terms of MDNK. The two functions differ only on the rows listed below, and both rows are volatile. The homework asks for a transformation only when the two functions are equal, so here I only explain the difference:
 
+The truth tables of MDNK, of the DNF and of MKNK are below. The DNF agrees with MKNK on all rows:
+
+<!-- GENERATED: proof-item4-truth-tables -->
+
+Then I compare the two functions:
+
 <!-- GENERATED: proof-item4-comparison -->
 
 The two forms may differ because each one assigns the volatile-domain $V^{-}$ on its own.
@@ -31,6 +37,10 @@ The **reduced DNF** starts from the complete DNF. I delete a term or a literal o
 <!-- GENERATED: proof-item5-dnf -->
 
 The reduced DNF has the same terms as MDNK. This is a check, not an assumption: the terms were produced by the search above.
+
+The complete DNF has one term more. It is the term below. It is an implicant, but it is not needed to cover the ones:
+
+<!-- GENERATED: proof-item5-removed-term -->
 
 ## 3.4 Item 6: complete CNF
 
