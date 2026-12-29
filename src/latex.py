@@ -19,7 +19,7 @@ from sympy import latex as sympy_latex
 from sympy.logic.boolalg import BooleanFalse, BooleanTrue
 from sympy.printing.latex import LatexPrinter
 
-VOLATILE = "—"
+VOLATILE = r"\text{—}"
 
 DOMAIN_ONE = "V^{1}"
 DOMAIN_ZERO = "V^{0}"

@@ -188,11 +188,11 @@ $$
 A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with an em dash (—):
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\ 1\ (3,9,13,15)\ —
+f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\ 1\ (3,9,13,15)\ \text{—}
 $$
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\ 0\ (3,9,13,15)\ —
+f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\ 0\ (3,9,13,15)\ \text{—}
 $$
 
 Both expressions describe the same partially defined function: the same defined values and the same undefined inputs.
@@ -209,19 +209,19 @@ N & x_1 & x_2 & x_3 & x_4 & f \\
 0 & 0 & 0 & 0 & 0 & 1 \\
 1 & 0 & 0 & 0 & 1 & 1 \\
 2 & 0 & 0 & 1 & 0 & 0 \\
-3 & 0 & 0 & 1 & 1 & — \\
+3 & 0 & 0 & 1 & 1 & \text{—} \\
 4 & 0 & 1 & 0 & 0 & 0 \\
 5 & 0 & 1 & 0 & 1 & 1 \\
 6 & 0 & 1 & 1 & 0 & 1 \\
 7 & 0 & 1 & 1 & 1 & 1 \\
 8 & 1 & 0 & 0 & 0 & 0 \\
-9 & 1 & 0 & 0 & 1 & — \\
+9 & 1 & 0 & 0 & 1 & \text{—} \\
 10 & 1 & 0 & 1 & 0 & 1 \\
 11 & 1 & 0 & 1 & 1 & 0 \\
 12 & 1 & 1 & 0 & 0 & 1 \\
-13 & 1 & 1 & 0 & 1 & — \\
+13 & 1 & 1 & 0 & 1 & \text{—} \\
 14 & 1 & 1 & 1 & 0 & 0 \\
-15 & 1 & 1 & 1 & 1 & — \\
+15 & 1 & 1 & 1 & 1 & \text{—} \\
 \hline
 \end{array}
 $$

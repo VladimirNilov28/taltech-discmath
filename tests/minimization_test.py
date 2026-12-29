@@ -216,7 +216,7 @@ def karnaugh_array(values, grid) -> str:
     ]
     for label, row_values, row_indices in zip(GRID_LABELS, values, grid, strict=True):
         cells = " & ".join(
-            f"{value}\\ ({index})"
+            f"{tex.truth_value(value)}\\ ({index})"
             for value, index in zip(row_values, row_indices, strict=True)
         )
         lines.append(f"{label} & {cells} \\\\")

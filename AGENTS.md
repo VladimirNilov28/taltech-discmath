@@ -17,7 +17,7 @@ Read this before changing anything. It records decisions made in chat, so they a
 
 ## Notation (lecturer's)
 - Domains are superscripts: one-domain $V^{1}$, zero-domain $V^{0}$, volatile-domain $V^{-}$.
-- Undefined value in tables, decimal forms and K-maps: the em dash `—`.
+- Undefined value in tables, decimal forms and K-maps: the em dash, written as `	ext{—}` inside formulas (a bare `—` in `$$` is not safe in GitHub/KaTeX).
 - Decimal forms: $\Sigma(\dots)\,1\,(\dots)\,\text{—}$ and $\Pi(\dots)\,0\,(\dots)\,\text{—}$.
 - MDNK = MDNF, MKNK = MCNF (Estonian → English).
 - Täielik DNK = Complete DNF = disjunction of all prime implicants (not the canonical form).
