@@ -28,6 +28,16 @@ DOMAIN_UNIVERSE = "V"
 HEX_DIGITS = "0123456789ABCDEF"
 
 
+def _markdown_safe(body: str) -> str:
+    """Spell the braces with the letter commands lbrace and rbrace.
+
+    GitHub Markdown drops the backslash before an ASCII punctuation mark, so
+    a brace command would lose its backslash. The letter commands survive the
+    Markdown step.
+    """
+    return body.replace("\\{", "\\lbrace ").replace("\\}", "\\rbrace ")
+
+
 def inline(body: str) -> str:
     """Wrap a LaTeX body into Obsidian-compatible inline math: ``$body$``."""
     return f"${body}$"
@@ -50,7 +60,7 @@ def expression(expr: Any) -> str:
     """
     if _is_boolean_constant(expr):
         return boolean_constant(expr)
-    return sympy_latex(expr)
+    return _markdown_safe(sympy_latex(expr))
 
 
 def _is_boolean_constant(value: Any) -> bool:
@@ -101,7 +111,7 @@ def named_expression(expr: Any, names: Mapping[Any, str]) -> str:
     ``{one_domain: "V^{1}"}``. The structure (``\\cap``, ``\\cup``, ``\\setminus``,
     ``=``) comes from the SymPy expression itself.
     """
-    return _NamedSetPrinter(names).doprint(expr)
+    return _markdown_safe(_NamedSetPrinter(names).doprint(expr))
 
 
 def definition(symbol: str, body: str) -> str:
@@ -157,7 +167,7 @@ def finite_set(domain: Iterable[Any]) -> str:
     items = sorted_indices(domain)
     if not items:
         return r"\emptyset"
-    return r"\{" + ", ".join(map(str, items)) + r"\}"
+    return r"\lbrace " + ", ".join(map(str, items)) + r" \rbrace"
 
 
 def hex_digit_set(digits: Iterable[str]) -> str:
@@ -173,7 +183,9 @@ def hex_digit_set(digits: Iterable[str]) -> str:
         items.append(digit)
     if not items:
         return r"\emptyset"
-    return r"\{" + ", ".join(sorted(set(items), key=HEX_DIGITS.index)) + r"\}"
+    return (
+        r"\lbrace " + ", ".join(sorted(set(items), key=HEX_DIGITS.index)) + r" \rbrace"
+    )
 
 
 def domain_symbol(kind: str) -> str:
@@ -228,11 +240,11 @@ def sigma_form(
 ) -> str:
     """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Σ(ones) 1 (volatile) —``.
 
-    The three components are separated by LaTeX thin spaces.
+    The three components are separated by LaTeX spaces.
     """
     return (
         f"{_function_head(variable_count, name)} = "
-        rf"Σ({_indices(one_domain)})\;1\;({_indices(volatile_domain)})\;{VOLATILE}"
+        rf"Σ({_indices(one_domain)})\ 1\ ({_indices(volatile_domain)})\ {VOLATILE}"
     )
 
 
@@ -244,11 +256,11 @@ def pi_form(
 ) -> str:
     """Teacher's decimal form: ``f(x_{1},...,x_{n}) = Π(zeros) 0 (volatile) —``.
 
-    The three components are separated by LaTeX thin spaces.
+    The three components are separated by LaTeX spaces.
     """
     return (
         f"{_function_head(variable_count, name)} = "
-        rf"Π({_indices(zero_domain)})\;0\;({_indices(volatile_domain)})\;{VOLATILE}"
+        rf"Π({_indices(zero_domain)})\ 0\ ({_indices(volatile_domain)})\ {VOLATILE}"
     )
 
 

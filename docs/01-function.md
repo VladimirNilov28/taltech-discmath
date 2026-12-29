@@ -13,7 +13,7 @@ The function is divided into three domains:
 The complete domain of a Boolean function with four variables contains sixteen possible input combinations:
 
 $$
-V = \{0,1,\ldots,15\}
+V = \lbrace 0,1,\ldots,15 \rbrace
 $$
 
 The resulting domains must form a complete and mutually disjoint partition of this set.
@@ -47,8 +47,8 @@ I multiply the starting value by $7$ until the first seven-digit hexadecimal num
 
 $$
 \begin{aligned}
-H_7 &= \{0, 1, 5, 6, 7, A, C\} \\
-V^{1} &= \{0, 1, 5, 6, 7, 10, 12\}
+H_7 &= \lbrace 0, 1, 5, 6, 7, A, C \rbrace \\
+V^{1} &= \lbrace 0, 1, 5, 6, 7, 10, 12 \rbrace
 \end{aligned}
 $$
 
@@ -80,9 +80,9 @@ Excluding the digits of $H_7$ keeps the volatile-domain disjoint from the One-do
 
 $$
 \begin{aligned}
-H_9 &= \{0, 1, 3, 5, 6, 9, D, F\} \\
-H^{-} &= \{3, 9, D, F\} \\
-V^{-} &= \{3, 9, 13, 15\}
+H_9 &= \lbrace 0, 1, 3, 5, 6, 9, D, F \rbrace \\
+H^{-} &= \lbrace 3, 9, D, F \rbrace \\
+V^{-} &= \lbrace 3, 9, 13, 15 \rbrace
 \end{aligned}
 $$
 
@@ -97,7 +97,7 @@ $$
 Substituting the calculated domains gives:
 
 $$
-V^{0} = \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\} \setminus \left(\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{3, 9, 13, 15\right\}\right) = \{2, 4, 8, 11, 14\}
+V^{0} = \left\lbrace 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\rbrace  \setminus \left(\left\lbrace 0, 1, 5, 6, 7, 10, 12\right\rbrace  \cup \left\lbrace 3, 9, 13, 15\right\rbrace \right) = \lbrace 2, 4, 8, 11, 14 \rbrace
 $$
 
 ## 1.6 Verification
@@ -122,21 +122,21 @@ $$
 $$
 \begin{aligned}
 V^{1} \cap V^{0} &= \emptyset \\
-\left\{0, 1, 5, 6, 7, 10, 12\right\} \cap \left\{2, 4, 8, 11, 14\right\} &= \emptyset
+\left\lbrace 0, 1, 5, 6, 7, 10, 12\right\rbrace  \cap \left\lbrace 2, 4, 8, 11, 14\right\rbrace  &= \emptyset
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
 V^{1} \cap V^{-} &= \emptyset \\
-\left\{0, 1, 5, 6, 7, 10, 12\right\} \cap \left\{3, 9, 13, 15\right\} &= \emptyset
+\left\lbrace 0, 1, 5, 6, 7, 10, 12\right\rbrace  \cap \left\lbrace 3, 9, 13, 15\right\rbrace  &= \emptyset
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
 V^{0} \cap V^{-} &= \emptyset \\
-\left\{2, 4, 8, 11, 14\right\} \cap \left\{3, 9, 13, 15\right\} &= \emptyset
+\left\lbrace 2, 4, 8, 11, 14\right\rbrace  \cap \left\lbrace 3, 9, 13, 15\right\rbrace  &= \emptyset
 \end{aligned}
 $$
 
@@ -145,7 +145,7 @@ $$
 $$
 \begin{aligned}
 V^{1} \cup V^{0} \cup V^{-} &= V \\
-\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{2, 4, 8, 11, 14\right\} \cup \left\{3, 9, 13, 15\right\} &= \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\}
+\left\lbrace 0, 1, 5, 6, 7, 10, 12\right\rbrace  \cup \left\lbrace 2, 4, 8, 11, 14\right\rbrace  \cup \left\lbrace 3, 9, 13, 15\right\rbrace  &= \left\lbrace 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\rbrace 
 \end{aligned}
 $$
 
@@ -154,7 +154,7 @@ $$
 $$
 \begin{aligned}
 V^{0} &= V \setminus \left(V^{1} \cup V^{-}\right) \\
-\left\{2, 4, 8, 11, 14\right\} &= \left\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\} \setminus \left(\left\{0, 1, 5, 6, 7, 10, 12\right\} \cup \left\{3, 9, 13, 15\right\}\right)
+\left\lbrace 2, 4, 8, 11, 14\right\rbrace  &= \left\lbrace 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\right\rbrace  \setminus \left(\left\lbrace 0, 1, 5, 6, 7, 10, 12\right\rbrace  \cup \left\lbrace 3, 9, 13, 15\right\rbrace \right)
 \end{aligned}
 $$
 
@@ -165,9 +165,9 @@ $$
 \text{start} &= \mathtt{211FE} \\
 \text{seven-digit} &= \mathtt{2C61B52} \\
 \text{nine-digit} &= \mathtt{3B76E9ADE} \\
-V^{1} &= \{1, 2, 5, 6, 11, 12\} \\
-V^{-} &= \{3, 7, 9, 10, 13, 14\} \\
-V^{0} &= \{0, 4, 8, 15\}
+V^{1} &= \lbrace 1, 2, 5, 6, 11, 12 \rbrace \\
+V^{-} &= \lbrace 3, 7, 9, 10, 13, 14 \rbrace \\
+V^{0} &= \lbrace 0, 4, 8, 15 \rbrace
 \end{aligned}
 $$
 
@@ -177,9 +177,9 @@ $$
 \begin{aligned}
 \text{rows} &= 16 \\
 N &= 0, 1, \ldots, 15 \text{ (binary order)} \\
-f^{-1}(1) &= \{0, 1, 5, 6, 7, 10, 12\} \\
-f^{-1}(0) &= \{2, 4, 8, 11, 14\} \\
-f^{-1}(\text{—}) &= \{3, 9, 13, 15\}
+f^{-1}(1) &= \lbrace 0, 1, 5, 6, 7, 10, 12 \rbrace \\
+f^{-1}(0) &= \lbrace 2, 4, 8, 11, 14 \rbrace \\
+f^{-1}(\text{—}) &= \lbrace 3, 9, 13, 15 \rbrace
 \end{aligned}
 $$
 
@@ -188,11 +188,11 @@ $$
 A partially defined Boolean function can be written with its One-domain, using the summation notation $\Sigma$, or with its Zero-domain, using the product notation $\Pi$. Both forms also list the volatile-domain, marked with an em dash (—):
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\;1\;(3,9,13,15)\;—
+f(x_{1},x_{2},x_{3},x_{4}) = Σ(0,1,5,6,7,10,12)\ 1\ (3,9,13,15)\ —
 $$
 
 $$
-f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\;0\;(3,9,13,15)\;—
+f(x_{1},x_{2},x_{3},x_{4}) = Π(2,4,8,11,14)\ 0\ (3,9,13,15)\ —
 $$
 
 Both expressions describe the same partially defined function: the same defined values and the same undefined inputs.

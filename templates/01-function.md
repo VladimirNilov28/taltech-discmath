@@ -13,7 +13,7 @@ The function is divided into three domains:
 The complete domain of a Boolean function with four variables contains sixteen possible input combinations:
 
 $$
-V = \{0,1,\ldots,15\}
+V = \lbrace 0,1,\ldots,15 \rbrace
 $$
 
 The resulting domains must form a complete and mutually disjoint partition of this set.

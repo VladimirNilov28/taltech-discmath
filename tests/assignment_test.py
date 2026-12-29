@@ -172,7 +172,7 @@ def test_missing_mathematical_data_fails_clearly():
 
 
 def test_hex_digit_set_validation():
-    assert tex.hex_digit_set({"C", "0", "A"}) == r"\{0, A, C\}"
+    assert tex.hex_digit_set({"C", "0", "A"}) == r"\lbrace 0, A, C \rbrace"
     assert tex.hex_digit_set([]) == r"\emptyset"
     for bad in ("G", "AB", 5, ""):
         with pytest.raises(ValueError, match="hexadecimal"):
@@ -180,7 +180,7 @@ def test_hex_digit_set_validation():
 
 
 def test_universe_symbol():
-    assert tex.domain_definition("universe", [1, 0]) == r"V = \{0, 1\}"
+    assert tex.domain_definition("universe", [1, 0]) == r"V = \lbrace 0, 1 \rbrace"
 
 
 def test_real_template_is_filled_completely_in_temp_dir(tmp_path):
