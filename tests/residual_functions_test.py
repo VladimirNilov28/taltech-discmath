@@ -1,16 +1,20 @@
 """Tests for task 2, item 9 (residual functions). Proofs go to build/proofs/."""
 
-from sympy import Not, true
+from itertools import combinations, product
+
+from sympy import And, Not, Or, true
 
 from src import latex as tex
 from src.function import dont_care, one_domain
 from src.minimization import X, karnaugh_mdnf, value_at
+from src.normal_forms import dnf_terms
 from src.residual_functions import (
     essential_variables,
     free_variables,
     is_constant,
     residual_mdnf,
     residual_table,
+    row_matches,
 )
 from tests.proof import record
 
@@ -46,6 +50,12 @@ def test_residual_table_has_eight_rows_even_with_fewer_essential_variables():
     table = residual_table(x1 | x2, {x1: 1})
     assert len(table) == 8
     assert all(value == 1 for _, value in table)
+
+
+def test_residual_table_x1_equals_1_hand_checked():
+    # x2x4 | x2~x3 | x3~x2~x4 over (x2, x3, x4)
+    expected = [0, 0, 1, 0, 1, 1, 0, 1]
+    assert [value for _, value in residual_table(mdnk(), {x1: 1})] == expected
 
 
 def test_residual_table_agrees_with_the_function_on_every_row():
@@ -146,4 +156,87 @@ def test_proof_residual_x1_equals_1():
         "Residual function of MDNK at x1 = 1, as a truth table over x2, x3, x4. "
         "It has eight rows.",
         truth_table_markdown(table, ["x_2", "x_3", "x_4"]),
+    )
+
+
+# ---- minimality (brute force oracle) -----------------------------------------
+
+
+def cube_terms():
+    """Every term over x1..x4 that has at least one literal (81 - 1 patterns)."""
+    for pattern in product("01-", repeat=4):
+        literals = []
+        for variable, bit in zip(X, pattern, strict=True):
+            if bit == "1":
+                literals.append(variable)
+            elif bit == "0":
+                literals.append(Not(variable))
+        if literals:
+            yield And(*literals)
+
+
+def literal_total(expression) -> int:
+    return sum(
+        len(term.args) if isinstance(term, And) else 1 for term in dnf_terms(expression)
+    )
+
+
+def brute_force_minimum(expression, assignment: dict) -> tuple:
+    """Smallest (terms, literals) of a DNF for the residual, by trying all covers."""
+    matching = {index for index in range(16) if row_matches(index, assignment)}
+    ones = {index for index in matching if value_at(expression, index)}
+    zeros = matching - ones
+    candidates = []
+    for term in cube_terms():
+        rows = {index for index in range(16) if value_at(term, index)}
+        if rows & zeros == set() and rows & ones:
+            candidates.append((term, rows & matching))
+    for size in range(1, len(candidates) + 1):
+        best = None
+        for combo in combinations(candidates, size):
+            covered = set().union(*(rows for _, rows in combo))
+            if ones <= covered:
+                key = (size, literal_total(Or(*(term for term, _ in combo))))
+                best = key if best is None else min(best, key)
+        if best is not None:
+            return best
+    raise AssertionError("no cover found")
+
+
+def test_residual_mdnf_is_minimal_for_every_assignment():
+    f = mdnk()
+    for assignment in ({x2: 0}, {x4: 1}, {x1: 1}):
+        residual = residual_mdnf(f, assignment)
+        found = (len(dnf_terms(residual)), literal_total(residual))
+        assert found == brute_force_minimum(f, assignment), assignment
+
+
+def test_residual_x4_equals_1_does_not_use_the_fixed_variable():
+    assert x4 not in residual_mdnf(mdnk(), {x4: 1}).free_symbols
+
+
+def test_proof_residual_minimality():
+    f = mdnk()
+    labels = [
+        (r"f\mid_{x_2=0}", {x2: 0}),
+        (r"f\mid_{x_4=1}", {x4: 1}),
+        (r"f\mid_{x_1=1}", {x1: 1}),
+    ]
+    rows = []
+    for label, assignment in labels:
+        residual = residual_mdnf(f, assignment)
+        found = (len(dnf_terms(residual)), literal_total(residual))
+        oracle = brute_force_minimum(f, assignment)
+        assert found == oracle
+        rows.append(
+            (
+                label,
+                rf"{found[0]}\text{{ terms, }}{found[1]}\text{{ literals (McCluskey) = brute force}}",
+            )
+        )
+    record(
+        "residual-minimality",
+        "Each residual DNF was checked against all covers by brute force. The "
+        "number of terms and literals agree.",
+        tex.display(tex.aligned(rows)),
     )

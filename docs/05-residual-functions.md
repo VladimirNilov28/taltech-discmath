@@ -37,13 +37,32 @@ The residual function is $\bar{x_1}\bar{x_3} \vee x_1x_3\bar{x_4}$.
 
 ## 5.3 Residual function at $x_4 = 1$
 
-Fixing $x_4 = 1$ leaves $x_1$, $x_2$ and $x_3$. The term $x_1x_3\bar{x_2}\bar{x_4}$ vanishes, because it contains $\bar{x_4}$. The term $x_2x_4$ becomes $x_2$. The minimal DNF of the residual function is:
+Fixing $x_4 = 1$ leaves $x_1$, $x_2$ and $x_3$. I go through the four terms of MDNK:
+
+- $x_1x_3\bar{x_2}\bar{x_4}$ vanishes, because it contains $\bar{x_4}$;
+- $x_2x_4$ becomes $x_2$;
+- $x_1x_2\bar{x_3}$ and $x_2x_3\bar{x_1}$ are absorbed by $x_2$;
+- $\bar{x_1}\bar{x_2}\bar{x_3}$ stays.
+
+So the residual is $x_2 \vee \bar{x_1}\bar{x_2}\bar{x_3}$. The literal $\bar{x_2}$ is useless next to $x_2$, because $x \vee \bar{x}y = x \vee y$. This gives $x_2 \vee \bar{x_1}\bar{x_3}$, the minimal DNF of the residual function:
 
 Residual function of MDNK at x4 = 1 in minimal DNF.
 
 $$
 \begin{aligned}
 f\mid_{x_4=1} &= x_{2} \vee \left(\neg x_{1} \wedge \neg x_{3}\right)
+\end{aligned}
+$$
+
+I checked that this DNF is minimal: it has the fewest terms and then the fewest literals among all covers of the residual function.
+
+Each residual DNF was checked against all covers by brute force. The number of terms and literals agree.
+
+$$
+\begin{aligned}
+f\mid_{x_2=0} &= 2\text{ terms, }5\text{ literals (McCluskey) = brute force} \\
+f\mid_{x_4=1} &= 2\text{ terms, }3\text{ literals (McCluskey) = brute force} \\
+f\mid_{x_1=1} &= 3\text{ terms, }7\text{ literals (McCluskey) = brute force}
 \end{aligned}
 $$
 

@@ -20,9 +20,20 @@ The residual function is $\bar{x_1}\bar{x_3} \vee x_1x_3\bar{x_4}$.
 
 ## 5.3 Residual function at $x_4 = 1$
 
-Fixing $x_4 = 1$ leaves $x_1$, $x_2$ and $x_3$. The term $x_1x_3\bar{x_2}\bar{x_4}$ vanishes, because it contains $\bar{x_4}$. The term $x_2x_4$ becomes $x_2$. The minimal DNF of the residual function is:
+Fixing $x_4 = 1$ leaves $x_1$, $x_2$ and $x_3$. I go through the four terms of MDNK:
+
+- $x_1x_3\bar{x_2}\bar{x_4}$ vanishes, because it contains $\bar{x_4}$;
+- $x_2x_4$ becomes $x_2$;
+- $x_1x_2\bar{x_3}$ and $x_2x_3\bar{x_1}$ are absorbed by $x_2$;
+- $\bar{x_1}\bar{x_2}\bar{x_3}$ stays.
+
+So the residual is $x_2 \vee \bar{x_1}\bar{x_2}\bar{x_3}$. The literal $\bar{x_2}$ is useless next to $x_2$, because $x \vee \bar{x}y = x \vee y$. This gives $x_2 \vee \bar{x_1}\bar{x_3}$, the minimal DNF of the residual function:
 
 <!-- GENERATED: proof-residual-x4-mdnf -->
+
+I checked that this DNF is minimal: it has the fewest terms and then the fewest literals among all covers of the residual function.
+
+<!-- GENERATED: proof-residual-minimality -->
 
 ## 5.4 Residual function at $x_1 = 1$
 

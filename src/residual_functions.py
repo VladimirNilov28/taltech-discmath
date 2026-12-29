@@ -11,7 +11,7 @@ from itertools import product
 
 from sympy import false, true
 
-from src.minimization import X, value_at
+from src.minimization import X, minimal_dnf, value_at
 from src.shannon_expansion import cofactor
 
 
@@ -35,9 +35,26 @@ def residual_table(expression, assignment: dict) -> list:
     return rows
 
 
+def row_matches(index: int, assignment: dict) -> bool:
+    """True if row ``index`` (0..15) has the values fixed by ``assignment``."""
+    return all(
+        ((index >> (len(X) - 1 - X.index(variable))) & 1) == value
+        for variable, value in assignment.items()
+    )
+
+
 def residual_mdnf(expression, assignment: dict):
-    """Minimal DNF of the residual function, or ``true``/``false`` if it is constant."""
-    return cofactor(expression, assignment)
+    """Minimal DNF of the residual function (McCluskey), or ``true``/``false``.
+
+    Rows that disagree with ``assignment`` are don't-care, so the result does not
+    use the fixed variables.
+    """
+    residual = cofactor(expression, assignment)
+    if is_constant(residual):
+        return residual
+    matching = {index for index in range(16) if row_matches(index, assignment)}
+    ones = {index for index in matching if value_at(expression, index)}
+    return minimal_dnf(ones, set(range(16)) - matching)
 
 
 def is_constant(residual) -> bool:
