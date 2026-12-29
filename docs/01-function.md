@@ -201,30 +201,24 @@ Both expressions describe the same partially defined function: the same defined 
 
 The truth table gives the value of the function for all sixteen input combinations. The argument vectors are in binary order from $0000$ to $1111$. The value is $1$ on $V^{1}$, $0$ on $V^{0}$, and — on $V^{-}$.
 
-$$
-\begin{array}{c|c|c|c|c|c}
-\hline
-N & x_1 & x_2 & x_3 & x_4 & f \\
-\hline
-0 & 0 & 0 & 0 & 0 & 1 \\
-1 & 0 & 0 & 0 & 1 & 1 \\
-2 & 0 & 0 & 1 & 0 & 0 \\
-3 & 0 & 0 & 1 & 1 & — \\
-4 & 0 & 1 & 0 & 0 & 0 \\
-5 & 0 & 1 & 0 & 1 & 1 \\
-6 & 0 & 1 & 1 & 0 & 1 \\
-7 & 0 & 1 & 1 & 1 & 1 \\
-8 & 1 & 0 & 0 & 0 & 0 \\
-9 & 1 & 0 & 0 & 1 & — \\
-10 & 1 & 0 & 1 & 0 & 1 \\
-11 & 1 & 0 & 1 & 1 & 0 \\
-12 & 1 & 1 & 0 & 0 & 1 \\
-13 & 1 & 1 & 0 & 1 & — \\
-14 & 1 & 1 & 1 & 0 & 0 \\
-15 & 1 & 1 & 1 & 1 & — \\
-\hline
-\end{array}
-$$
+| N | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $f$ |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 0 | 0 |
+| 3 | 0 | 0 | 1 | 1 | — |
+| 4 | 0 | 1 | 0 | 0 | 0 |
+| 5 | 0 | 1 | 0 | 1 | 1 |
+| 6 | 0 | 1 | 1 | 0 | 1 |
+| 7 | 0 | 1 | 1 | 1 | 1 |
+| 8 | 1 | 0 | 0 | 0 | 0 |
+| 9 | 1 | 0 | 0 | 1 | — |
+| 10 | 1 | 0 | 1 | 0 | 1 |
+| 11 | 1 | 0 | 1 | 1 | 0 |
+| 12 | 1 | 1 | 0 | 0 | 1 |
+| 13 | 1 | 1 | 0 | 1 | — |
+| 14 | 1 | 1 | 1 | 0 | 0 |
+| 15 | 1 | 1 | 1 | 1 | — |
 
 The table is generated from the calculated domains, not typed by hand. The tests in Section 1.6 check its row count, its order and its values.
 

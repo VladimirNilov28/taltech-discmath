@@ -316,13 +316,8 @@ def truth_table(
     rows: Sequence[Mapping[str, Any]],
     variable_names: Sequence[str] | None = None,
     function_name: str = "f",
-    math_mode: bool = False,
 ) -> str:
     """Format truth-table rows as a LaTeX ``tabular``.
-
-    With ``math_mode=True`` an ``array`` is produced instead, which can be
-    placed inside display math (MathJax/KaTeX do not support ``tabular``);
-    header cells are then not wrapped in ``$...$``.
 
     Rows use the layout produced by ``src.function.generate_truth_table``:
     ``{"index": int, "variables": tuple[int, ...], "value": 0 | 1 | "—"}``.
@@ -337,20 +332,64 @@ def truth_table(
     if len(names) != count:
         raise ValueError(f"Got {len(names)} variable names for {count} variables")
 
-    environment = "array" if math_mode else "tabular"
-    header_cells = ["N", *names, function_name]
-    if not math_mode:
-        header_cells = ["N", *(f"${cell}$" for cell in header_cells[1:])]
-    header = " & ".join(header_cells)
+    header_cells = ["N", *(f"${cell}$" for cell in [*names, function_name])]
     lines = [
-        rf"\begin{{{environment}}}{{" + "|".join("c" * (count + 2)) + "}",
+        r"\begin{tabular}{" + "|".join("c" * (count + 2)) + "}",
         r"\hline",
-        header + r" \\",
+        " & ".join(header_cells) + r" \\",
         r"\hline",
     ]
     for row in rows:
         cells = [str(row["index"]), *map(str, row["variables"])]
         cells.append(truth_value(row["value"]))
         lines.append(" & ".join(cells) + r" \\")
-    lines += [r"\hline", rf"\end{{{environment}}}"]
+    lines += [r"\hline", r"\end{tabular}"]
     return "\n".join(lines)
+
+
+def markdown_table(header: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
+    """Format a Markdown table: a header row, a divider and one line per row.
+
+    Cells are used as given; inline math is written as ``$...$``. A cell must
+    not contain ``|`` or a line break, because either would split the table.
+    """
+    for row in [header, *rows]:
+        if len(row) != len(header):
+            raise ValueError(f"Row has {len(row)} cells, expected {len(header)}")
+    for cell in [*header, *(cell for row in rows for cell in row)]:
+        if "|" in cell or "\n" in cell:
+            raise ValueError(f"Table cell must not contain '|' or a newline: {cell!r}")
+
+    def line(cells: Sequence[str]) -> str:
+        return "| " + " | ".join(cells) + " |"
+
+    divider = "| " + " | ".join("---" for _ in header) + " |"
+    return "\n".join([line(header), divider, *(line(row) for row in rows)])
+
+
+def truth_table_markdown(
+    rows: Sequence[Mapping[str, Any]],
+    variable_names: Sequence[str] | None = None,
+    function_name: str = "f",
+) -> str:
+    """Format truth-table rows as a Markdown table, which GitHub draws with borders.
+
+    Same row layout and checks as ``truth_table``. The LaTeX array with rules
+    is not used in the documents, because GitHub's math renderer drops the
+    rules and breaks the line breaks in front of them.
+    """
+    if not rows:
+        raise ValueError("A truth table needs at least one row")
+    count = _validate_rows(rows)
+    if variable_names is None:
+        variable_names = [f"x_{i}" for i in range(1, count + 1)]
+    names = list(variable_names)
+    if len(names) != count:
+        raise ValueError(f"Got {len(names)} variable names for {count} variables")
+
+    header = ["N", *(f"${name}$" for name in [*names, function_name])]
+    body = []
+    for row in rows:
+        cells = [str(row["index"]), *map(str, row["variables"])]
+        body.append([*cells, truth_value(row["value"])])
+    return markdown_table(header, body)

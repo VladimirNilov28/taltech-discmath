@@ -13,15 +13,12 @@ Each form assigns the volatile-domain $V^{-}$ on its own. Finally I check whethe
 
 The rows are $x_1x_2$ and the columns are $x_3x_4$, both in Gray order. Each cell shows its value and its index in brackets. A volatile cell is marked with an em dash (—).
 
-$$
-\begin{array}{c|cccc}
-x_1x_2 \backslash x_3x_4 & 00 & 01 & 11 & 10 \\ \hline
-00 & 1\ (0) & 1\ (1) & —\ (3) & 0\ (2) \\
-01 & 0\ (4) & 1\ (5) & 1\ (7) & 1\ (6) \\
-11 & 1\ (12) & —\ (13) & —\ (15) & 0\ (14) \\
-10 & 0\ (8) & —\ (9) & 0\ (11) & 1\ (10) \\
-\end{array}
-$$
+| $x_1x_2 \backslash x_3x_4$ | 00 | 01 | 11 | 10 |
+| --- | --- | --- | --- | --- |
+| 00 | 1 (0) | 1 (1) | — (3) | 0 (2) |
+| 01 | 0 (4) | 1 (5) | 1 (7) | 1 (6) |
+| 11 | 1 (12) | — (13) | — (15) | 0 (14) |
+| 10 | 0 (8) | — (9) | 0 (11) | 1 (10) |
 
 A **group** is a rectangle of $1$, $2$, $4$, $8$ or $16$ cells. A group may wrap around the edges of the map. It may contain only ones and volatile cells, never zeros. Each group gives one term: a variable that has the same value in all cells of the group stays in the term, and a variable that changes disappears.
 
@@ -92,17 +89,14 @@ The terms that never merge are the prime implicants. The prime implicant table s
 
 Prime implicant table of the zero side: a cross marks each zero that a prime implicant covers. Every zero is covered.
 
-$$
-\begin{array}{c|ccccc}
-\text{prime} & 2 & 4 & 8 & 11 & 14 \\\hline
-P_{1} &  &  &  &  & \times \\
-P_{2} &  &  &  & \times &  \\
-P_{3} &  &  & \times &  &  \\
-P_{4} &  & \times &  &  &  \\
-P_{5} &  &  &  & \times &  \\
-P_{6} & \times &  &  &  &  \\
-\end{array}
-$$
+| $\text{prime}$ | 2 | 4 | 8 | 11 | 14 |
+| --- | --- | --- | --- | --- | --- |
+| $P_{1}$ |  |  |  |  | $\times$ |
+| $P_{2}$ |  |  |  | $\times$ |  |
+| $P_{3}$ |  |  | $\times$ |  |  |
+| $P_{4}$ |  | $\times$ |  |  |  |
+| $P_{5}$ |  |  |  | $\times$ |  |
+| $P_{6}$ | $\times$ |  |  |  |  |
 
 $$
 \begin{aligned}
