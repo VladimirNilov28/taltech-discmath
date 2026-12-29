@@ -42,7 +42,8 @@ Read this before changing anything. It records decisions made in chat, so they a
   - Decisions: our own expansion with each step recorded; complete forms from the fully defined functions of MDNK and MKNK; reduced DNF by deleting terms and literals while the function stays the same (smallest found).
 - Task 2 items 7–8: `docs/04-shannon-expansion.md`. Code in `src/shannon_expansion.py` (underscore, because Python cannot import names with hyphens). Item 7 uses the most frequent variable(s) of MDNK; ties expand over all tied variables. Item 8 uses two free variables, one if item 7 used two. We chose x1 and x3 for item 8.
 - Source code: `src/minimization.py`, `src/normal_forms.py`, `src/shannon_expansion.py`. Tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`, `tests/shannon_expansion_test.py`.
-- Still open: item 9 (residual functions, `templates/05-residual-functions.md`: truth tables for x2=0, MDNK for x4=1, truth table for x1=1); item 10 (Reed–Muller, `templates/06-reed-muller.md`); final combined document. Templates 05–06 are still empty stubs.
+- Task 2 item 9: `docs/05-residual-functions.md`, code in `src/residual_functions.py`. Residuals at x2=0 and x1=1 are eight-row truth tables (Markdown tables, not LaTeX arrays, because GitHub does not draw `\hline`); residual at x4=1 is a minimal DNF.
+- Still open: item 10 (Reed–Muller, `templates/06-reed-muller.md`); final combined document. Template 06 is still an empty stub.
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.
