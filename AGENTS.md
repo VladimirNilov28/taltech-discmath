@@ -36,11 +36,13 @@ Read this before changing anything. It records decisions made in chat, so they a
 
 ## Current state
 - Task 1 (`docs/01-function.md`) is done. Commits: `5337ca9`, `ea5a80c`, `38aaf75`.
-- Task 2 (minimization) is done for items 3–6, in three documents:
-  - `docs/02-minimization.md` (item 3): MDNK by Karnaugh map, MKNK by McCluskey, equality check, minimality checks, alternative minimal forms (3 for MDNK, we chose M_2).
-  - `docs/03-normal-forms.md` (items 4–6): MKNK expanded and simplified to a DNF (6 terms; same function as MKNK, different from MDNK on the volatile rows 13 and 15); complete DNF (6 prime implicants); reduced DNF (5 terms, equal to MDNK); complete CNF (6 clauses).
-- Source code: `src/minimization.py`, `src/normal_forms.py`; tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`.
-- Still open: items 7–8 (Shannon expansion, template `04-shannon-expansion.md`), item 9 (residual functions, `05-residual-functions.md`), item 10 (Reed–Muller, `06-reed-muller.md`), updating `PROGRESS.md`. Templates 04–06 are still empty stubs.
+- Task 2 items 3–6 are done, in `docs/02-minimization.md` and `docs/03-normal-forms.md`:
+  - `02` (item 3): MDNK by Karnaugh map, MKNK by McCluskey, equality check, minimality checks, alternative minimal forms (3 for MDNK, we chose M_1).
+  - `03` (items 4–6): MKNK expanded and simplified to a DNF (6 terms; same function as MKNK, different from MDNK on the volatile rows 13 and 15); complete DNF (6 prime implicants); reduced DNF (5 terms, equal to MDNK); complete CNF (6 clauses).
+  - Decisions: our own expansion with each step recorded; complete forms from the fully defined functions of MDNK and MKNK; reduced DNF by deleting terms and literals while the function stays the same (smallest found).
+- Task 2 items 7–8: `docs/04-shannon-expansion.md`. Code in `src/shannon_expansion.py` (underscore, because Python cannot import names with hyphens). Item 7 uses the most frequent variable(s) of MDNK; ties expand over all tied variables. Item 8 uses two free variables, one if item 7 used two. We chose x1 and x3 for item 8.
+- Source code: `src/minimization.py`, `src/normal_forms.py`, `src/shannon_expansion.py`. Tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`, `tests/shannon_expansion_test.py`.
+- Still open: item 9 (residual functions, `templates/05-residual-functions.md`: truth tables for x2=0, MDNK for x4=1, truth table for x1=1); item 10 (Reed–Muller, `templates/06-reed-muller.md`); final combined document. Templates 05–06 are still empty stubs.
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.
