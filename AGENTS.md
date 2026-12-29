@@ -27,7 +27,7 @@ Read this before changing anything. It records decisions made in chat, so they a
 
 ## Code conventions
 - Python 3.12+, `uv`, SymPy, pytest, ruff (line length 88, 4 spaces). Commands: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`.
-- `src/` contains calculations. `tests/` verifies properties and writes proof fragments. `build_docs.py` runs the tests first and then fills `templates/` into `docs/`.
+- `src/` contains calculations. `tests/` verifies properties and writes proof fragments. `build_docs.py` runs the tests first, then fills `templates/` into `docs/`, then joins the parts into one Word file `build/IAX0010-homework-266257TAF.docx` (title page, IEEE references, arrays as Word tables).
 - Use SymPy objects only where the value is rendered: domains, terms, covers, truth-table values, K-map cell values. Use plain Python for row indices, bit strings, `bool` checks, counters, and input dictionaries for `subs`.
 - Pass domains as arguments to functions. Do not read module globals inside library functions. The student's code stays hardcoded in `src/function.py` for now; it will be adapted at the end.
 - Tests check rules (membership, coverage, equivalence on the domains), not copied answers. Hand-checked examples are allowed when marked as such.
@@ -44,8 +44,9 @@ Read this before changing anything. It records decisions made in chat, so they a
 - Source code: `src/minimization.py`, `src/normal_forms.py`, `src/shannon_expansion.py`. Tests: `tests/minimization_test.py`, `tests/normal_forms_test.py`, `tests/shannon_expansion_test.py`.
 - Task 2 item 9: `docs/05-residual-functions.md`, code in `src/residual_functions.py`. Residuals at x2=0 and x1=1 are eight-row truth tables (Markdown tables, not LaTeX arrays, because GitHub does not draw `\hline`); residual at x4=1 is a minimal DNF.
 - Task 2 item 10: `docs/06-reed-muller.md`, code in `src/reed_muller.py` (`reed_muller_form` in `src/latex.py`). Method from slides 169-173: disjoint cover of the ONE-domain, each term expanded with x = not x XOR 1, terms added by XOR. Checked by the 16-row rule, by brute force over all 2^16 polynomials (the form is unique), and by the Moebius transform.
-- Still open: the final combined document (all tasks in one file, title page to be added at the end).
+- Single Word document: done (`build/IAX0010-homework-266257TAF.docx`, generated, not committed). Title page: course, name, group IADB10, matriculation number 266257TAF. The student exports the PDF himself.
 
 ## Tooling
 - Editor: Zed. Python formatting on save with `ruff format` (global `ruff` in `~/.local/bin`). Zed settings are personal and not in the repo.
 - Git remote: `origin` (`main`).
+- Word build: `pypandoc-binary` (pandoc) and `python-docx` are dev dependencies. References are IEEE style (`IEEE Reference Guide for Authors`, attached by the student). Numbers follow the first citation in the text; `check_citations` enforces the order.

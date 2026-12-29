@@ -4,8 +4,8 @@
 
 My student code ends with the digit $7$, which is odd. For the odd case the homework asks for two minimal forms of the partially defined function:
 
-- **MDNK** (minimal disjunctive normal form, MDNF) found with a Karnaugh map;
-- **MKNK** (minimal conjunctive normal form, MCNF) found with the McCluskey method.
+- **MDNK** (minimal disjunctive normal form, MDNF) found with a Karnaugh map [3];
+- **MKNK** (minimal conjunctive normal form, MCNF) found with the McCluskey method [4].
 
 Each form assigns the volatile-domain $V^{-}$ on its own. Finally I check whether the two forms are logically equal.
 

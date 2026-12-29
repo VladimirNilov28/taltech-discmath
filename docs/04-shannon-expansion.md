@@ -2,7 +2,7 @@
 
 ## 4.1 Objective
 
-This part covers items 7 and 8 of the homework. I take the minimal disjunctive normal form MDNK from Section 2 and expand it with the Shannon disjunctive expansion. Item 7 uses the most frequent variable of MDNK. Item 8 uses two variables that I choose freely.
+This part covers items 7 and 8 of the homework. I take the minimal disjunctive normal form MDNK from Section 2 and expand it with the Shannon disjunctive expansion [5]. Item 7 uses the most frequent variable of MDNK. Item 8 uses two variables that I choose freely.
 
 ## 4.2 Subfunctions
 

@@ -2,7 +2,7 @@
 
 ## 1.1 Objective
 
-The objective of this assignment is to construct my individual partially defined Boolean function of four variables. I follow the procedure in the homework instructions and the notation of the lecture material.
+The objective of this assignment is to construct my individual partially defined Boolean function of four variables. I follow the procedure in the homework instructions [1] and the notation of the lecture material [2].
 
 The function is divided into three domains:
 

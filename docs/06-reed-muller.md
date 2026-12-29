@@ -2,7 +2,7 @@
 
 ## 6.1 Objective
 
-This part covers item 10 of the homework. I find a Reed-Muller polynomial that is logically equal to MDNK from Section 2. The Reed-Muller polynomial (also called the Zhegalkin polynomial) uses only exclusive OR, written $\oplus$ (modulo 2 sum), and AND. It has only straight, not negated, literals, and it may contain the constant $1$.
+This part covers item 10 of the homework. I find a Reed-Muller polynomial [6], [7] that is logically equal to MDNK from Section 2. The Reed-Muller polynomial (also called the Zhegalkin polynomial) uses only exclusive OR, written $\oplus$ (modulo 2 sum), and AND. It has only straight, not negated, literals, and it may contain the constant $1$.
 
 ## 6.2 Method
 

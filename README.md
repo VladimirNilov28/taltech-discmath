@@ -8,7 +8,7 @@ Homework workspace for TalTech IAX0010 Discrete Mathematics: a step-by-step work
 - Markdown (`templates/`) is the single source of truth for explanations and reasoning.
 - `src/` only calculates; `tests/` verifies each property and writes its proof as LaTeX (`build/proofs/`).
 - `build_docs.py` runs the tests first and fills the templates with the verified formulas.
-- The final single document (PDF preferred by the assignment) is assembled outside this repository.
+- `build_docs.py` also joins the parts into one Word file (`build/IAX0010-homework-266257TAF.docx`). The PDF (preferred by the assignment) is exported from that file.
 
 ## Stack
 
@@ -19,7 +19,7 @@ Python 3.12+, uv, SymPy, pytest.
     templates/    one Markdown template per assignment stage (01–06)
     src/          Python/SymPy calculations and LaTeX formatting
     tests/        pytest verification and proofs
-    build_docs.py tests, then renders templates into docs/
+    build_docs.py tests, renders templates into docs/, then writes the Word file to build/
     docs/         generated documents
     PROGRESS.md   checklist
 

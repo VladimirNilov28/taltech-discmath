@@ -6,4 +6,6 @@
 - [x] Task 2, items 7–8: Shannon expansion (docs/04-shannon-expansion.md)
 - [x] Task 2, item 9: residual functions (docs/05-residual-functions.md)
 - [x] Task 2, item 10: Reed–Muller polynomial (docs/06-reed-muller.md)
-- [ ] Final review and single combined document
+- [x] Review before the combined document (fixes in `3b51671`)
+- [x] Single Word document with title page and IEEE references: `build/IAX0010-homework-266257TAF.docx`
+- [ ] PDF export (student)
